@@ -1,4 +1,4 @@
 
 root {
-    module = "amlogic,a311d_chip";
+    module = "broadcom,bcm2711_chip";
 }

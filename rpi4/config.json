@@ -71,7 +71,7 @@
           "component": "drivers_peripheral_audio",
           "features": [
             "drivers_peripheral_audio_feature_full_test_suite = true",
-            "drivers_peripheral_audio_feature_alsa_lib = true",
+            "drivers_peripheral_audio_feature_alsa_lib = false",
             "drivers_peripheral_audio_feature_effect = true"
           ]
         },
@@ -110,8 +110,8 @@
         {
           "component": "init",
           "features": [
-            "enable_ohos_startup_init_feature_ab_partition = true",
-            "enable_ohos_startup_init_feature_loader = true"
+            "init_feature_ab_partition = true",
+            "init_feature_loader = true"
           ]
         }
       ]
@@ -122,7 +122,7 @@
         {
           "component": "device_status",
           "features": [
-            "fusion_interaction_coordination = false"
+            "device_status_interaction_coordination = false"
           ]
         }
       ]
@@ -135,7 +135,8 @@
           "features": [
             "wifi_feature_non_seperate_p2p = true",
             "wifi_feature_non_hdf_driver = true",
-            "wifi_feature_p2p_random_mac_addr = false"
+            "wifi_feature_p2p_random_mac_addr = false",
+            "wifi_feature_with_hdi_chip_supported = false"
          ]
         }
       ]
@@ -147,7 +148,8 @@
           "component": "audio_framework",
           "features": [
             "audio_framework_feature_dtmf_tone = true",
-            "audio_framework_feature_opensl_es = true"
+            "audio_framework_feature_opensl_es = true",
+            "audio_framework_feature_support_os_account = false"
           ]
         }
       ]
@@ -171,13 +173,24 @@
         {
           "component": "libuv",
           "features": [
-            "use_ffrt = true"
+            "libuv_use_ffrt = true"
           ]
         },
         {
           "component": "wpa_supplicant",
           "features": [
             "wpa_supplicant_driver_nl80211 = true"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem": "usb",
+      "components": [
+        {
+          "component": "usb_manager",
+          "features": [
+            "usb_manager_feature_pop_up_func_switch_model = false"
           ]
         }
       ]
@@ -208,6 +221,18 @@
         {
           "component": "vulkan-headers",
           "features": []
+        }
+      ]
+    },
+    {
+      "subsystem":"hiviewdfx",
+      "components": [
+        {
+          "component": "hiview",
+          "features": [
+            "hiview_enable_leak_detector = true",
+            "hiview_enable_performance_monitor = true"
+          ]
         }
       ]
     }
