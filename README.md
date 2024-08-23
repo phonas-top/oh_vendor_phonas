@@ -10,7 +10,7 @@ FILY F12
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 4.1 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v4.1-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 5.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0-release.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -49,11 +49,11 @@ source ~/.bashrc            # 应用环境变量
 
 ```
 export WORK_SPACE=/home/xxx/OpenHarmony #替换成自己定义的workspace路径
-export PROJ_ROOT=$WORK_SPACE/4.1-Release
+export PROJ_ROOT=$WORK_SPACE/5.0-Release
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b OpenHarmony-4.1-Release --no-repo-verify
+repo init -u https://gitee.com/openharmony/manifest.git -b OpenHarmony-5.0-Release --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
@@ -73,23 +73,26 @@ bash build/prebuilts_download.sh
 ## 2.1 下载适配源码
 进到项目根目录，下载设备源码：
 ```
-git clone -b OpenHarmony-4.1-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
-git clone -b OpenHarmony-4.1-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
-git clone -b OpenHarmony-4.1-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
+git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
+git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
+git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
 #下载香橙派5Plus内核
-git clone -b OpenHarmony-4.1-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
+git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
 
 #下载FILY F12内核
-git clone -b OpenHarmony-4.1-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
+git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
 
 ```
 ### 根据编译的机型，选择合并补丁或适当修改源码：
 ```
 补丁和说明放置在device/board/opc/common/patches目录下
 
-OpenHarmony4.1Release编译64位版本系统有众多编译错误，
-oh4.1_fix.diff补丁为必要修复
+为编译系统添加SOC子系统
+001-build.diff
+
+OpenHarmony5.0Release编译64位版本系统有编译错误
+002-base-startup-appspawn.diff
 
 代码修改说明：
 
@@ -107,10 +110,10 @@ vendor/opc/opi5plus/custom_conf/window/display_manager_config.xml
 cd $PROJ_ROOT  
 
 #香橙派5Plus
-./build.sh --product-name opi5plus --ccache --no-prebuilt-sdk
+./build.sh --product-name opi5plus --enable-pycache
 
 #FILY F12
-./build.sh --product-name f12 --ccache --no-prebuilt-sdk
+./build.sh --product-name f12 --enable-pycache
 
 ```
  编译成功提示:
@@ -140,7 +143,7 @@ cd device/board/opc/sagit/kernel
 ./build_kernel.sh
 
 #树莓派4B
-./build.sh --product-name rpi4 --ccache --no-prebuilt-sdk --build-target rpi_image
+./build.sh --product-name rpi4 --enable-pycache --build-target rpi_image
 
 
 ```
