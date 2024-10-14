@@ -10,7 +10,7 @@ FILY F12
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 5.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 5.0.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.0-release.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -83,6 +83,9 @@ git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
 
+#使用Linux6.6内核
+git clone -b master https://gitee.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
+
 ```
 ### 根据编译的机型，选择合并补丁或适当修改源码：
 ```
@@ -114,6 +117,13 @@ cd $PROJ_ROOT
 
 #FILY F12
 ./build.sh --product-name f12 --enable-pycache
+
+#X86 pocket2
+#首次编译前执行一次合入补丁命令
+cd vendor/opc/pocket2/patches
+./patch.sh
+
+./build.sh --product-name pocket2 --ccache
 
 ```
  编译成功提示:

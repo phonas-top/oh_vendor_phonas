@@ -2,7 +2,6 @@
     "install_list": [
         {
             "bundleName": "com.example.kikakeyboard",
-            "singleton": true,
             "runningResourcesApply": false,
             "associatedWakeUp": false,
             "app_signature" : ["9AED2A79925ECA050CD2BB9D2A7F694E49E5E135D28EBDCE53836DE76B5080ED"],
@@ -42,6 +41,10 @@
         {
             "bundleName": "com.ohos.settingsdata",
             "app_signature" : ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"],
+            "allowCommonEvent" : [
+                "usual.event.USER_ADDED",
+                "usual.event.USER_REMOVED"
+              ],
             "singleton": true,
             "keepAlive": true,
             "allowAppUsePrivilegeExtension": true
@@ -102,7 +105,7 @@
         },
         {
             "bundleName": "com.ohos.amsdialog",
-            "app_signature": ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"],
+            "app_signature": ["A004990956B96A415E849F6050AE472EE0B85F15E1928AE2CEFB49419BD2D074"],
             "allowAppUsePrivilegeExtension": true,
             "allowAppDesktopIconHide": true
         },
@@ -120,6 +123,12 @@
         {
             "bundleName": "com.ohos.medialibrary.medialibrarydata",
             "app_signature": ["F9431859ED7A3959B5D72EF36FBE8B210A00082B044063E4424F823A01B3B7CA"],
+            "allowAppUsePrivilegeExtension": true,
+            "allowAppDesktopIconHide": true
+        },
+        {
+            "bundleName": "com.ohos.ringtonelibrary.ringtonelibrarydata",
+            "app_signature": ["8C6B95137E594835B00A60DF8DC1350D040D58624F17F4E841246B97B9A7A9FD"],
             "allowAppUsePrivilegeExtension": true,
             "allowAppDesktopIconHide": true
         },
@@ -161,7 +170,7 @@
         },
         {
             "bundleName": "com.ohos.screenshot",
-            "app_signature" : ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"],
+            "app_signature" : ["com.ohos.screenshot_BPgjq9cj5JyweCCfYME1bzHG1/mf3O8o3TRauZBbLY88KQDsXTsuFVd36R3cnIdxpOosELsi0BKxgowdI7IOBUU="],
             "allowAppUsePrivilegeExtension": true,
             "allowAppDesktopIconHide": true
         },
@@ -224,6 +233,17 @@
             "bundleName": "com.usb.function",
             "app_signature": ["D729F438E1EF2E154994E2B077F6C0CD592BA9F9C938BB428FCDA564FF805EE4"],
             "allowAppUsePrivilegeExtension": true,
+            "allowAppDesktopIconHide": true
+        },
+        {
+            "bundleName": "com.ohos.vpndialog",
+            "app_signature" : ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"],
+            "allowAppUsePrivilegeExtension": true,
+            "allowAppDesktopIconHide": true
+        },
+        {
+            "bundleName": "com.ohos.dhardwareui",
+            "app_signature": ["D8B95864BA867BE8299BEB45CEC85B6905D59FD726D43C3AE60E051E9E658738"],
             "allowAppDesktopIconHide": true
         }
     ]
