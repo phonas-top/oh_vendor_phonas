@@ -53,7 +53,7 @@ export PROJ_ROOT=$WORK_SPACE/5.0-Release
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b OpenHarmony-5.0-Release --no-repo-verify
+repo init -u https://gitee.com/openharmony/manifest.git -b OpenHarmony-5.0.0-Release --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
