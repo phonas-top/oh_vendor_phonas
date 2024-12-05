@@ -1,0 +1,57 @@
+diff --git a/rosen/modules/create_pixelmap_surface/BUILD.gn b/rosen/modules/create_pixelmap_surface/BUILD.gn
+index ba4591f0..b12b2515 100644
+--- a/rosen/modules/create_pixelmap_surface/BUILD.gn
++++ b/rosen/modules/create_pixelmap_surface/BUILD.gn
+@@ -48,6 +48,8 @@ ohos_source_set("create_pixelmap_surface_src") {
+ 
+   external_deps = [ "graphic_surface:sync_fence" ]
+ 
++  external_deps += [ "hilog:libhilog" ]
++
+   subsystem_name = "graphic"
+   part_name = "graphic_2d"
+ }
+diff --git a/rosen/modules/render_service/core/pipeline/rs_base_render_engine.cpp b/rosen/modules/render_service/core/pipeline/rs_base_render_engine.cpp
+index 1581bb2c..d1d610ed 100644
+--- a/rosen/modules/render_service/core/pipeline/rs_base_render_engine.cpp
++++ b/rosen/modules/render_service/core/pipeline/rs_base_render_engine.cpp
+@@ -241,7 +241,7 @@ std::shared_ptr<Drawing::Image> RSBaseRenderEngine::CreateEglImageFromBuffer(RSP
+ #ifndef ROSEN_EMULATOR
+     auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #else
+-    auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
++    auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #endif
+ 
+ #if defined(RS_ENABLE_GL)
+@@ -754,7 +754,7 @@ void RSBaseRenderEngine::DrawImage(RSPaintFilterCanvas& canvas, BufferDrawParam&
+ #ifndef ROSEN_EMULATOR
+         auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #else
+-        auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
++        auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #endif
+         auto contextDrawingVk = canvas.GetGPUContext();
+         if (contextDrawingVk == nullptr || image == nullptr || imageCache == nullptr) {
+diff --git a/rosen/modules/render_service_base/src/pipeline/rs_draw_cmd.cpp b/rosen/modules/render_service_base/src/pipeline/rs_draw_cmd.cpp
+index c10e2460..2d559298 100644
+--- a/rosen/modules/render_service_base/src/pipeline/rs_draw_cmd.cpp
++++ b/rosen/modules/render_service_base/src/pipeline/rs_draw_cmd.cpp
+@@ -292,7 +292,7 @@ bool RSExtendImageObject::GetDrawingImageFromSurfaceBuffer(Drawing::Canvas& canv
+ #ifndef ROSEN_EMULATOR
+     auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #else
+-    auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
++    auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #endif
+     if (!image_->BuildFromTexture(*(canvas.GetGPUContext()), externalTextureInfo,
+         surfaceOrigin, bitmapFormat,
+@@ -824,7 +824,7 @@ void DrawSurfaceBufferOpItem::DrawWithGles(Canvas* canvas)
+ #ifndef ROSEN_EMULATOR
+     auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #else
+-    auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
++    auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+ #endif
+     auto newImage = std::make_shared<Drawing::Image>();
+     if (!newImage->BuildFromTexture(*canvas->GetGPUContext(), externalTextureInfo,

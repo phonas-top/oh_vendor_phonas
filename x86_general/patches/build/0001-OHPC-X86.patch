@@ -1,0 +1,71 @@
+From e3d048b538d3b839e98ed9a79d3250eb9388c746 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=E8=B4=BA=E5=B0=8F=E5=B8=85?= <hxsjs@qq.com>
+Date: Mon, 28 Oct 2024 17:31:42 +0800
+Subject: [PATCH] OHPC X86.
+
+Change-Id: Ic46da68f15d8d628c7ebc8c168d0b0b43722d3ed
+---
+ compile_standard_whitelist.json             | 4 ++++
+ hb/util/preloader/preloader_process_data.py | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/compile_standard_whitelist.json b/compile_standard_whitelist.json
+index 6a5175cb..b7f40e7c 100644
+--- a/compile_standard_whitelist.json
++++ b/compile_standard_whitelist.json
+@@ -372,6 +372,8 @@
+         "//test/xts/acts/multimedia/image/image_js_standard/image_ndk_test/entry/src/main/cpp:imagePixelmap"
+     ],
+     "external_deps_bundle_not_add": [
++        "//vendor/ohpc/ohpc_x86/hardware/display:libdisplay_composer_vdi_impl",
++        "//vendor/ohpc/ohpc_x86/hardware/display:libdisplay_buffer_vdi_impl",
+         "//arkcompiler/toolchain/tooling/test:jsdebugtest",
+         "//arkcompiler/toolchain/tooling:libark_ecma_debugger_test",
+         "//arkcompiler/toolchain/tooling/client:libark_client",
+@@ -443,6 +445,8 @@
+         "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
+     ],
+     "third_deps_bundle_not_add": [
++        "//vendor/ohpc/ohpc_x86/hardware/display:libdisplay_composer_vdi_impl",
++        "//vendor/ohpc/ohpc_x86/hardware/display:libdisplay_buffer_vdi_impl",
+         "//arkcompiler/toolchain/tooling:libark_ecma_debugger_test",
+         "//arkcompiler/toolchain/tooling/client:libark_client",
+         "//base/global/i18n_lite/interfaces/kits/js/builtin:nativeapi_locale_simulator",
+diff --git a/hb/util/preloader/preloader_process_data.py b/hb/util/preloader/preloader_process_data.py
+index 4b2b1e1f..94560e3e 100644
+--- a/hb/util/preloader/preloader_process_data.py
++++ b/hb/util/preloader/preloader_process_data.py
+@@ -340,6 +340,8 @@ class Product():
+     def _get_device_specific_parts(self) -> dict:
+         info = {}
+         if self._device_info and self._device_info.get('device_build_path'):
++            if not os.path.exists(self._device_info.get('device_build_path')):
++                return info
+             subsystem_name = 'device_{}'.format(self._device_name)
+             part_name = subsystem_name
+             info['{}:{}'.format(subsystem_name, part_name)] = {}
+@@ -349,6 +351,8 @@ class Product():
+         info = {}
+         subsystem_name = 'device_{}'.format(self._device_name)
+         if self._device_info and self._device_info.get('device_build_path'):
++            if not os.path.exists(self._device_info.get('device_build_path')):
++                return info
+             info[subsystem_name] = {
+                 'name': subsystem_name,
+                 'path': self._device_info.get('device_build_path')
+diff --git a/subsystem_config.json b/subsystem_config.json
+index 8cbaee1..b0693d4 100644
+--- a/subsystem_config.json
++++ b/subsystem_config.json
+@@ -222,5 +222,9 @@
+   "llvmproject": {
+     "path": "toolchain/llvm-project",
+     "name": "llvmproject"
++  },
++  "opc_soc_products": {
++    "path": "device/soc/opc",
++    "name": "opc_soc_products"
+   }
+ }
+2.34.1
+

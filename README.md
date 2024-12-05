@@ -53,7 +53,7 @@ export PROJ_ROOT=$WORK_SPACE/5.0-Release
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b OpenHarmony-5.0.0-Release --no-repo-verify
+repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.0.0-Release --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
@@ -113,17 +113,17 @@ vendor/opc/opi5plus/custom_conf/window/display_manager_config.xml
 cd $PROJ_ROOT  
 
 #香橙派5Plus
-./build.sh --product-name opi5plus --enable-pycache
+./build.sh --product-name opi5plus --ccache
 
 #FILY F12
-./build.sh --product-name f12 --enable-pycache
+./build.sh --product-name f12 --ccache
 
-#X86 pocket2
+#X86 general
 #首次编译前执行一次合入补丁命令
-cd vendor/opc/pocket2/patches
+cd vendor/opc/x86_general/patches
 ./patch.sh
 
-./build.sh --product-name pocket2 --ccache
+./build.sh --product-name x86_general --ccache
 
 ```
  编译成功提示:
@@ -153,7 +153,7 @@ cd device/board/opc/sagit/kernel
 ./build_kernel.sh
 
 #树莓派4B
-./build.sh --product-name rpi4 --enable-pycache --build-target rpi_image
+./build.sh --product-name rpi4 --ccache --build-target rpi_image
 
 
 ```

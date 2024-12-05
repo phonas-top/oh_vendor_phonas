@@ -1,0 +1,25 @@
+From ba3acccdcacecb47b73a229106cde20fc51d17a6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=E8=B4=BA=E5=B0=8F=E5=B8=85?= <hxsjs@qq.com>
+Date: Mon, 28 Oct 2024 17:16:47 +0800
+Subject: [PATCH] OHPC X86.
+
+Change-Id: Ia8efc77a89e3ed155d119aa9a2d45024edfea7c3
+---
+ ohos_config.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ohos_config.sh b/ohos_config.sh
+index cd7e9ce554..85d4831782 100755
+--- a/ohos_config.sh
++++ b/ohos_config.sh
+@@ -144,6 +144,7 @@ FF_CONFIG_OPTIONS="
+     --disable-sdl2
+     --disable-bzlib
+     --disable-lzma
++    --disable-vulkan
+     --enable-demuxer=mp3,aac,ape,flac,ogg,wav,mov,mpegts,amr,amrnb,amrwb,matroska,flv,mpegps,asf,asf_o,srt,h264,webvtt
+     --enable-muxer=mp4,h264,ipod,amr,mpegts,mp3,wav,flac
+     --enable-parser=h263,h264,mpeg4video,vp8,vp9,mpegvideo
+-- 
+2.34.1
+
