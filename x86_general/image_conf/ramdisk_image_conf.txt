@@ -1,4 +1,4 @@
 /ramdisk
-14194304
+104857600
 --fs_type=cpio
 --dac_config ../../build/ohos/images/mkimage/dac.txt
