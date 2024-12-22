@@ -55,8 +55,20 @@ patch -p1 < $CURRENT_DIR/foundation/multimodalinput/input/0001-OHPC-X86.patch
 cd $SOURCE_ROOT_DIR/third_party/ffmpeg
 patch -p1 < $CURRENT_DIR/third_party/ffmpeg/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/third_party/lzma
+patch -p1 < $CURRENT_DIR/third_party/lzma/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/third_party/mesa3d
 patch -p1 < $CURRENT_DIR/third_party/mesa3d/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/third_party/mindspore
+patch -p1 < $CURRENT_DIR/third_party/mindspore/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/developtools/integration_verification
 patch -p1 < $CURRENT_DIR/developtools/integration_verification/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/developtools/profiler
+patch -p1 < $CURRENT_DIR/developtools/profiler/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/drivers/audio/peripheral
+patch -p1 < $CURRENT_DIR/drivers/audio/peripheral/0001-OHPC-X86.patch

@@ -1,0 +1,58 @@
+diff --git a/patches/0023-support-x86-emulator-build.patch b/patches/0023-support-x86-emulator-build.patch
+index 13a6ff3..09d3672 100644
+--- a/patches/0023-support-x86-emulator-build.patch
++++ b/patches/0023-support-x86-emulator-build.patch
+@@ -32,7 +32,7 @@ index d27817be..387a675a 100644
+ -      "ENABLE_AVX512",
+      ]
+ +    # emulator not support avx512
+-+    if (!is_emulator) {
+++    if (!is_emulator && product_name != "x86_general") {
+ +      cflags_c += [
+ +        "-mavx512f",
+ +      ]
+@@ -92,7 +92,7 @@ index d27817be..387a675a 100644
+  ]
+  
+ +# only x86_64 real machine support avx512
+-+if (target_cpu == "x86_64" && !is_emulator) {
+++if (target_cpu == "x86_64" && !is_emulator && product_name != "x86_general") {
+ +  sse_avx_avx512_sources += [
+ +    "assembly/avx512/ConvDwFp32RowAVX512.S",
+ +  ]
+@@ -183,7 +183,7 @@ index d27817be..387a675a 100644
+ -x86_64_only_sources += avx512_fp32_kernel_sources
+ -x86_64_only_sources += gemm_avx512_kernel_sources
+ +# emulator not support avx512
+-+if (is_emulator) {
+++if (is_emulator || product_name == "x86_general") {
+ +  not_needed(avx512_fp32_kernel_sources)
+ +  not_needed(gemm_avx512_kernel_sources)
+ +  not_needed(gemm_mask_avx512_kernel_sources)
+@@ -248,7 +248,7 @@ index 467cdb6a..124c84c9 100644
+  
+ +SUPPORT_NNRT = false
+ +# currently, only arm/arm64 real machine support nnrt
+-+if ((target_cpu == "arm" || target_cpu == "arm64") && !is_emulator) {
+++if ((target_cpu == "arm" || target_cpu == "arm64") && !is_emulator && product_name != "x86_general") {
+ +  SUPPORT_NNRT = true
+ +}
+ +
+@@ -415,7 +415,7 @@ index 297fc6f6..d51b9f4a 100644
+  ]
+  
+ +# emulator not support avx512
+-+if (!is_emulator) {
+++if (!is_emulator && product_name != "x86_general") {
+ +  cpu_kernel_sources += [
+ +    "fp32/convolution_im2col_avx512_fp32.cc",
+ +    "fp32/matmul_fp32_avx512.cc",
+@@ -438,7 +438,7 @@ index 297fc6f6..d51b9f4a 100644
+ +      "ENABLE_SSE",
+ +      "ENABLE_AVX",
+ +    ]
+-+    if (!is_emulator) {
+++    if (!is_emulator && product_name != "x86_general") {
+ +      defines += [
+ +        "ENABLE_AVX512",
+ +      ]
