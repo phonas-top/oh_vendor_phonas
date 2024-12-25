@@ -17,3 +17,4 @@ const.product.name="general pc"
 const.product.model="general pc"
 const.product.manufacturer=general
 const.security.developermode.state=true
+const.product.devicetype=tablet
