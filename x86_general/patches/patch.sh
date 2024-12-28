@@ -70,5 +70,5 @@ patch -p1 < $CURRENT_DIR/developtools/integration_verification/0001-OHPC-X86.pat
 cd $SOURCE_ROOT_DIR/developtools/profiler
 patch -p1 < $CURRENT_DIR/developtools/profiler/0001-OHPC-X86.patch
 
-cd $SOURCE_ROOT_DIR/drivers/audio/peripheral
-patch -p1 < $CURRENT_DIR/drivers/audio/peripheral/0001-OHPC-X86.patch
+cd $SOURCE_ROOT_DIR/drivers/peripheral
+patch -p1 < $CURRENT_DIR/drivers/peripheral/0001-OHPC-X86.patch
