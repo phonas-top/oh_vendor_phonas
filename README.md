@@ -166,6 +166,27 @@ https://ost.51cto.com/posts/20924
 
 香橙派5Plus和FILY F12参考主线设备rk3568的说明文档使用RKDevTool烧写  
 
+x86镜像烧写
+```
+使用U盘进行启动：
+1、准备一个8G以上高速U盘
+2、使用DiskGenius将U盘转换为GUID分区表格式
+3、使用DiskGenius分区工具分出4个分区，分区依次如下：（*新建分区时点击详细参数，删除分区名字）
+boot	500M	fat32
+system	3G	    ext4
+vendor	500M	ext4
+data	3G	    ext4
+
+4、直接复制device/board/opc/x86_general/loader文件夹内容到boot分区根目录
+
+5、使用Linux的dd命令烧录镜像，用df确认需要烧写的分区，也就是sdx中的x，可能是a、b、c（*Windows可以按照cmder应用实现支持dd命令）
+sudo dd if=system.img of=/dev/sdx2 bs=1M
+sudo dd if=vendor.img of=/dev/sdx3 bs=1M
+
+6、data分区为格式化空分区
+
+7、插入电脑，BIOS选择U盘启动
+```
 
 # 开源许可协议  
 Apache 2.0  
