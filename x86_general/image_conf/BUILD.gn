@@ -13,29 +13,16 @@
 
 import("//build/ohos.gni")
 
-ohos_copy("system_image_conf_for_asan") {
-  sources = [ "system_image_conf.txt" ]
-  outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
-}
-
-ohos_copy("ramdisk_image_conf_for_asan") {
-  sources = [ "ramdisk_image_conf.txt" ]
-  outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
-}
-
-ohos_copy("updater_ramdisk_image_conf_for_asan") {
-  sources = [ "updater_ramdisk_image_conf.txt" ]
+ohos_copy("image_conf") {
+  sources = [
+    "ramdisk_image_conf.txt",
+    "system_image_conf.txt",
+  ]
   outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
 }
 
 group("custom_image_conf") {
-  deps = [
-      ":ramdisk_image_conf_for_asan",
+    deps = [
+      ":image_conf",
     ]
-  if (is_asan) {
-    deps += [
-      ":system_image_conf_for_asan",
-      ":updater_ramdisk_image_conf_for_asan",
-    ]
-  }
 }
