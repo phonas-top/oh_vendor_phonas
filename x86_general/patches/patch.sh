@@ -34,8 +34,8 @@ patch -p1 < $CURRENT_DIR/base/startup/appspawn/0001-OHPC-X86.patch
 cd $SOURCE_ROOT_DIR/base/startup/init
 patch -p1 < $CURRENT_DIR/base/startup/init/0001-OHPC-X86.patch
 
-cd $SOURCE_ROOT_DIR/web/webview
-patch -p1 < $CURRENT_DIR/web/webview/0001-OHPC-X86.patch
+cd $SOURCE_ROOT_DIR/base/web/webview
+patch -p1 < $CURRENT_DIR/base/web/webview/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/build
 patch -p1 < $CURRENT_DIR/build/0001-OHPC-X86.patch
