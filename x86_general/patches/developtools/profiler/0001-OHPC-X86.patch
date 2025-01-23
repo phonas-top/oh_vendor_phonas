@@ -1,8 +1,8 @@
 diff --git a/device/plugins/native_daemon/src/call_stack.cpp b/device/plugins/native_daemon/src/call_stack.cpp
-index eb55be53..5c3a4493 100644
+index 26267d8..f68b475 100644
 --- a/device/plugins/native_daemon/src/call_stack.cpp
 +++ b/device/plugins/native_daemon/src/call_stack.cpp
-@@ -519,8 +519,12 @@ bool CallStack::DoUnwind2(const VirtualThread &thread, std::vector<CallFrame> &c
+@@ -519,9 +519,13 @@ bool CallStack::DoUnwind2(const VirtualThread &thread, std::vector<CallFrame> &c
          tempRegs.push_back((uintptr_t)regs_[i]);
      }
      regs->SetRegsData(tempRegs);
@@ -11,12 +11,40 @@ index eb55be53..5c3a4493 100644
 +    std::shared_ptr<DfxRegs> regs = std::make_shared<DfxRegsX86_64>();
  #else
      std::shared_ptr<DfxRegs> regs = std::make_shared<DfxRegsArm64>();
+-    regs->SetRegsData((uintptr_t*)regs_, regsNum_);
 +#endif
-     regs->SetRegsData((uintptr_t*)regs_, regsNum_);
++     regs->SetRegsData((uintptr_t*)regs_, regsNum_);
  #endif
  
+     unwinder->SetRegs(regs);
+diff --git a/device/plugins/native_hook/BUILD.gn b/device/plugins/native_hook/BUILD.gn
+index 26fcac5..254040b 100644
+--- a/device/plugins/native_hook/BUILD.gn
++++ b/device/plugins/native_hook/BUILD.gn
+@@ -42,6 +42,11 @@ ohos_source_set("native_hook_source") {
+     "src/sampling.cpp",
+     "src/stack_writer.cpp",
+   ]
++
++  if (target_cpu == "x86_64") {
++    sources += ["//base/hiviewdfx/faultloggerd/interfaces/innerkits/unwinder/getcontext_x86_64.S"]
++  }
++
+   include_dirs = [
+     "./include",
+     "../api/include",
+@@ -95,6 +100,9 @@ ohos_shared_library("native_hook") {
+     defines = [ "HAVE_HILOG" ]
+     external_deps = [ "hilog:libhilog" ]
+   }
++  if (hiprofiler_use_libunwinder) {
++    external_deps += [ "faultloggerd:libunwinder" ]
++  }
+   version_script = "libnative_hook.map"
+   install_enable = true
+   subsystem_name = "${OHOS_PROFILER_SUBSYS_NAME}"
 diff --git a/device/services/ipc/include/socket_context.h b/device/services/ipc/include/socket_context.h
-index eff0438e..60e3d60e 100644
+index eff0438..60e3d60 100644
 --- a/device/services/ipc/include/socket_context.h
 +++ b/device/services/ipc/include/socket_context.h
 @@ -25,6 +25,8 @@

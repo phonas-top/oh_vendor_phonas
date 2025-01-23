@@ -19,6 +19,9 @@ SOURCE_ROOT_DIR=$CURRENT_DIR/../../../../
 cd $SOURCE_ROOT_DIR/arkcompiler/runtime_core
 patch -p1 < $CURRENT_DIR/arkcompiler/runtime_core/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/base/hiviewdfx/faultloggerd
+patch -p1 < $CURRENT_DIR/base/hiviewdfx/faultloggerd/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/base/msdp/device_status
 patch -p1 < $CURRENT_DIR/base/msdp/device_status/0001-OHPC-X86.patch
 
@@ -31,8 +34,17 @@ patch -p1 < $CURRENT_DIR/base/startup/appspawn/0001-OHPC-X86.patch
 cd $SOURCE_ROOT_DIR/base/startup/init
 patch -p1 < $CURRENT_DIR/base/startup/init/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/web/webview
+patch -p1 < $CURRENT_DIR/web/webview/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/build
 patch -p1 < $CURRENT_DIR/build/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/developtools/integration_verification
+patch -p1 < $CURRENT_DIR/developtools/integration_verification/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/developtools/profiler
+patch -p1 < $CURRENT_DIR/developtools/profiler/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/drivers/external_device_manager
 patch -p1 < $CURRENT_DIR/drivers/external_device_manager/0001-OHPC-X86.patch
@@ -55,9 +67,6 @@ patch -p1 < $CURRENT_DIR/foundation/multimedia/image_framework/0001-OHPC-X86.pat
 cd $SOURCE_ROOT_DIR/foundation/multimodalinput/input
 patch -p1 < $CURRENT_DIR/foundation/multimodalinput/input/0001-OHPC-X86.patch
 
-# cd $SOURCE_ROOT_DIR/third_party/ffmpeg
-# patch -p1 < $CURRENT_DIR/third_party/ffmpeg/0001-OHPC-X86.patch
-
 cd $SOURCE_ROOT_DIR/third_party/lzma
 patch -p1 < $CURRENT_DIR/third_party/lzma/0001-OHPC-X86.patch
 
@@ -67,11 +76,5 @@ patch -p1 < $CURRENT_DIR/third_party/mesa3d/0001-OHPC-X86.patch
 cd $SOURCE_ROOT_DIR/third_party/mindspore
 patch -p1 < $CURRENT_DIR/third_party/mindspore/0001-OHPC-X86.patch
 
-cd $SOURCE_ROOT_DIR/developtools/integration_verification
-patch -p1 < $CURRENT_DIR/developtools/integration_verification/0001-OHPC-X86.patch
-
-cd $SOURCE_ROOT_DIR/developtools/profiler
-patch -p1 < $CURRENT_DIR/developtools/profiler/0001-OHPC-X86.patch
-
-# cd $SOURCE_ROOT_DIR/drivers/peripheral
-# patch -p1 < $CURRENT_DIR/drivers/peripheral/0001-OHPC-X86.patch
+cd $SOURCE_ROOT_DIR/third_party/musl
+patch -p1 < $CURRENT_DIR/third_party/musl/0001-OHPC-X86.patch
