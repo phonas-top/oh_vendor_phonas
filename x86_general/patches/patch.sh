@@ -49,11 +49,14 @@ patch -p1 < $CURRENT_DIR/foundation/graphic/graphic_3d/0001-OHPC-X86.patch
 cd $SOURCE_ROOT_DIR/foundation/multimedia/camera_framework
 patch -p1 < $CURRENT_DIR/foundation/multimedia/camera_framework/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/foundation/multimedia/image_framework
+patch -p1 < $CURRENT_DIR/foundation/multimedia/image_framework/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/foundation/multimodalinput/input
 patch -p1 < $CURRENT_DIR/foundation/multimodalinput/input/0001-OHPC-X86.patch
 
-cd $SOURCE_ROOT_DIR/third_party/ffmpeg
-patch -p1 < $CURRENT_DIR/third_party/ffmpeg/0001-OHPC-X86.patch
+# cd $SOURCE_ROOT_DIR/third_party/ffmpeg
+# patch -p1 < $CURRENT_DIR/third_party/ffmpeg/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/third_party/lzma
 patch -p1 < $CURRENT_DIR/third_party/lzma/0001-OHPC-X86.patch
@@ -70,5 +73,5 @@ patch -p1 < $CURRENT_DIR/developtools/integration_verification/0001-OHPC-X86.pat
 cd $SOURCE_ROOT_DIR/developtools/profiler
 patch -p1 < $CURRENT_DIR/developtools/profiler/0001-OHPC-X86.patch
 
-cd $SOURCE_ROOT_DIR/drivers/peripheral
-patch -p1 < $CURRENT_DIR/drivers/peripheral/0001-OHPC-X86.patch
+# cd $SOURCE_ROOT_DIR/drivers/peripheral
+# patch -p1 < $CURRENT_DIR/drivers/peripheral/0001-OHPC-X86.patch

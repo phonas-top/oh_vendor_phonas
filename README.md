@@ -53,7 +53,7 @@ export PROJ_ROOT=$WORK_SPACE/5.0-Release
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.0.0-Release --no-repo-verify
+repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.0.2-Release --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
@@ -73,9 +73,9 @@ bash build/prebuilts_download.sh
 ## 2.1 下载适配源码
 进到项目根目录，下载设备源码：
 ```
-git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
-git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
-git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
+git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
+git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
+git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
 #下载香橙派5Plus内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
