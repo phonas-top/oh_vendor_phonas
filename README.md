@@ -85,7 +85,7 @@ git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/
 
 #使用Linux6.6内核
 rm -rf kernel/linux/linux-6.6
-git clone -b weekly_20250120 https://gitee.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6 --depth=1
+git clone -b weekly_20241216 https://gitee.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6 --depth=1
 
 ```
 ### 根据编译的机型，选择合并补丁或适当修改源码：
