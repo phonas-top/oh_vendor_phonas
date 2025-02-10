@@ -1,5 +1,5 @@
 diff --git a/config/BUILDCONFIG.gn b/config/BUILDCONFIG.gn
-index f857b0c5..50594d62 100755
+index f857b0c..50594d6 100755
 --- a/config/BUILDCONFIG.gn
 +++ b/config/BUILDCONFIG.gn
 @@ -365,8 +365,7 @@ is_wearable_product = "${target_platform}" == "wearable"
@@ -13,7 +13,7 @@ index f857b0c5..50594d62 100755
  }
  
 diff --git a/config/ohos/BUILD.gn b/config/ohos/BUILD.gn
-index fceea5be..1b6f4e50 100755
+index 4a95af1..b86d543 100755
 --- a/config/ohos/BUILD.gn
 +++ b/config/ohos/BUILD.gn
 @@ -77,7 +77,7 @@ config("runtime_library") {
@@ -25,8 +25,21 @@ index fceea5be..1b6f4e50 100755
      libs += [ "unwind" ]
    }
  
+diff --git a/ohos/images/build_image.py b/ohos/images/build_image.py
+index 0b0c38f..e4946a5 100755
+--- a/ohos/images/build_image.py
++++ b/ohos/images/build_image.py
+@@ -48,7 +48,7 @@ def _prepare_root(system_path: str, target_cpu: str):
+     os.symlink('/system/bin/init', os.path.join(root_dir, 'init'))
+     os.symlink('/system/etc', os.path.join(root_dir, 'etc'))
+     os.symlink('/vendor', os.path.join(root_dir, 'chipset'))
+-    if target_cpu == 'arm64' or target_cpu == 'riscv64':
++    if target_cpu == 'arm64' or target_cpu == 'riscv64' or target_cpu == 'x86_64':
+         os.symlink('/system/lib64', os.path.join(root_dir, 'lib64'))
+     os.symlink('/system/lib', os.path.join(root_dir, 'lib'))
+ 
 diff --git a/subsystem_config.json b/subsystem_config.json
-index 8cbaee1e..b0693d49 100644
+index 8cbaee1..b0693d4 100644
 --- a/subsystem_config.json
 +++ b/subsystem_config.json
 @@ -222,5 +222,9 @@
