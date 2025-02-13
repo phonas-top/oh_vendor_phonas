@@ -12,3 +12,7 @@
 # limitations under the License.
 
 import("//device/board/${product_company}/${device_name}/device.gni")
+
+declare_args() {
+    is_use_phone_ui = false
+}
