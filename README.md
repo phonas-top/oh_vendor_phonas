@@ -10,7 +10,7 @@ FILY F12
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 5.0.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.0-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 5.0.2 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.2-release.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -78,7 +78,7 @@ git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communitie
 git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
 #下载香橙派5Plus内核
-git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
+git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
 
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
