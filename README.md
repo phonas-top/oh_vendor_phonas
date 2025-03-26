@@ -73,12 +73,12 @@ bash build/prebuilts_download.sh
 ## 2.1 下载适配源码
 进到项目根目录，下载设备源码：
 ```
-git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
-git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
-git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
+git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
+git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
+git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
 #下载香橙派5Plus内核
-git clone -b OpenHarmony-5.0.2-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
+git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
 
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12

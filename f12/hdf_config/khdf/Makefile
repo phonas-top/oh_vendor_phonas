@@ -38,7 +38,7 @@ else
     HCS_DIR := $(LOCAL_HCS_ROOT)
   endif
 endif
-$(warning HCS_DIR = $(HCS_DIR))
+$(info HCS_DIR = $(HCS_DIR))
 HCB_FLAGS := -b -i -a
 
 HCS_OBJ := hdf_hcs_hex.o
