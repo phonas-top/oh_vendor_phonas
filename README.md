@@ -7,10 +7,11 @@
 香橙派5Plus  
 FILY F12  
 
+
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 5.0.2 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.2-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 5.0.3 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.3-release.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -83,20 +84,13 @@ git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communitie
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
 
-#使用Linux6.6内核
+#X86使用特定版本Linux6.6内核
 rm -rf kernel/linux/linux-6.6
 git clone -b weekly_20241216 https://gitee.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6 --depth=1
 
 ```
 ### 根据编译的机型，选择合并补丁或适当修改源码：
 ```
-补丁和说明放置在device/board/opc/common/patches目录下
-
-为编译系统添加SOC子系统
-001-build.diff
-
-OpenHarmony5.0Release编译64位版本系统有编译错误
-002-base-startup-appspawn.diff
 
 代码修改说明：
 
@@ -113,6 +107,10 @@ vendor/opc/opi5plus/custom_conf/window/display_manager_config.xml
 ```
 cd $PROJ_ROOT  
 
+OpenHarmony 64bit系统编译问题，补丁修复统一使用x86补丁
+cd vendor/opc/x86_general/patches
+sh patch.sh
+
 #香橙派5Plus
 ./build.sh --product-name opi5plus --ccache
 
@@ -120,10 +118,6 @@ cd $PROJ_ROOT
 ./build.sh --product-name f12 --ccache
 
 #X86 general
-#首次编译前执行一次合入补丁命令
-cd vendor/opc/x86_general/patches
-./patch.sh
-
 ./build.sh --product-name x86_general --ccache
 
 ```
