@@ -1,15 +1,13 @@
-diff --git a/ohos_adapter/sensor_adapter/src/sensor_adapter_impl.cpp b/ohos_adapter/sensor_adapter/src/sensor_adapter_impl.cpp
-index a6db240..d5e6d90 100644
---- a/ohos_adapter/sensor_adapter/src/sensor_adapter_impl.cpp
-+++ b/ohos_adapter/sensor_adapter/src/sensor_adapter_impl.cpp
-@@ -353,8 +353,8 @@ void SensorAdapterImpl::OhosSensorCallback(SensorEvent* event)
+diff --git a/ohos_adapter/BUILD.gn b/ohos_adapter/BUILD.gn
+index 2932e42..3999172 100644
+--- a/ohos_adapter/BUILD.gn
++++ b/ohos_adapter/BUILD.gn
+@@ -39,7 +39,7 @@ ohos_shared_library("nweb_ohos_adapter") {
+   } else if (target_cpu == "x86_64") {
+     libs = [
+       "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/x86_64-linux-ohos/libbundle_ndk.z.so",
+-      "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_drawing.so",
++      "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/x86_64-linux-ohos/libnative_drawing.so",
+     ]
+   }
  
- int32_t SensorAdapterImpl::SubscribeOhosSensor(int32_t sensorTypeId, int64_t samplingInterval)
- {
--    WVLOG_I("SubscribeOhosSensor sensorTypeId: %{public}d, samplingInterval: %{public}lld",
--        sensorTypeId, samplingInterval);
-+    // WVLOG_I("SubscribeOhosSensor sensorTypeId: %{public}d, samplingInterval: %{public}lld",
-+    //     sensorTypeId, samplingInterval);
-     WVLOG_I("SubscribeOhosSensor sensorTypeId: %{public}d", sensorTypeId);
-     if (samplingInterval <= 0) {
-         WVLOG_E("SubscribeOhosSensor error, samplingInterval is invalid.");

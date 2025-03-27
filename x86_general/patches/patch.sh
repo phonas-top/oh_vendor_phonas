@@ -16,14 +16,14 @@
 CURRENT_DIR=$(pwd)
 SOURCE_ROOT_DIR=$CURRENT_DIR/../../../../
 
-cd $SOURCE_ROOT_DIR/arkcompiler/runtime_core
-patch -p1 < $CURRENT_DIR/arkcompiler/runtime_core/0001-OHPC-X86.patch
-
 cd $SOURCE_ROOT_DIR/base/hiviewdfx/faultloggerd
 patch -p1 < $CURRENT_DIR/base/hiviewdfx/faultloggerd/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/base/hiviewdfx/hiview
 patch -p1 < $CURRENT_DIR/base/hiviewdfx/hiview/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/base/inputmethod/imf
+patch -p1 < $CURRENT_DIR/base/inputmethod/imf/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/base/msdp/device_status
 patch -p1 < $CURRENT_DIR/base/msdp/device_status/0001-OHPC-X86.patch
@@ -36,6 +36,9 @@ patch -p1 < $CURRENT_DIR/base/startup/appspawn/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/base/startup/init
 patch -p1 < $CURRENT_DIR/base/startup/init/0001-OHPC-X86.patch
+
+cd $SOURCE_ROOT_DIR/base/web/webview
+patch -p1 < $CURRENT_DIR/base/web/webview/0001-OHPC-X86.patch
 
 cd $SOURCE_ROOT_DIR/build
 patch -p1 < $CURRENT_DIR/build/0001-OHPC-X86.patch
