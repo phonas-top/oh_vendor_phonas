@@ -16,12 +16,6 @@
 CURRENT_DIR=$(pwd)
 SOURCE_ROOT_DIR=$CURRENT_DIR/../../../../
 
-cd $SOURCE_ROOT_DIR/applications/standard/dlp_manager
-patch -p1 < $CURRENT_DIR/applications/standard/dlp_manager/0001-OHPC-X86.patch
-
-cd $SOURCE_ROOT_DIR/applications/standard/permission_manager
-patch -p1 < $CURRENT_DIR/applications/standard/permission_manager/0001-OHPC-X86.patch
-
 cd $SOURCE_ROOT_DIR/arkcompiler/runtime_core
 patch -p1 < $CURRENT_DIR/arkcompiler/runtime_core/0001-OHPC-X86.patch
 
