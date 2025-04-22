@@ -1,14 +1,14 @@
 {
     "adapters": [
         {
-            "name": "primary",
+            "name": "dp",
             "cardId": 0,
-            "cardName": "rockchipes8388"
+            "cardName": "rockchipdp0"
         },
         {
-            "name": "hdmi",
+            "name": "primary",
             "cardId": 1,
-            "cardName": "rockchiphdmi0"
+            "cardName": "rockchipes8388"
         }
     ]
 }

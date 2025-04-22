@@ -12,5 +12,3 @@
 # limitations under the License.
 
 const.product.hardwareversion=default
-persist.hdc.mode=tcp
-persist.hdc.port=5555

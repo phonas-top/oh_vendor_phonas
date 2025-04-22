@@ -79,7 +79,7 @@ git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communitie
 git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
 #下载香橙派5Plus内核
-git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
+git clone -b OpenHarmony-5.0.3-Release https://gitcode.com/diemit/linux-orangepi kernel/linux/linux-5.10-opi
 
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
@@ -109,6 +109,9 @@ sh patch.sh
 
 #香橙派5Plus
 ./build.sh --product-name opi5plus --ccache
+
+#香橙派5Ultra
+./build.sh --product-name opi5ultra --ccache
 
 #FILY F12
 ./build.sh --product-name f12 --ccache

@@ -1,3 +1,4 @@
+#include "device_info/device_info.hcs"
 
 root {
     module = "rockchip,rk3588_chip";
