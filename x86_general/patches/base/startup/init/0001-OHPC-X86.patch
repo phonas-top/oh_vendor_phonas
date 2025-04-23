@@ -1,19 +1,8 @@
-From e9280f56b30f2971240cbc5d18881c31b997feae Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?=E8=B4=BA=E5=B0=8F=E5=B8=85?= <hxsjs@qq.com>
-Date: Mon, 28 Oct 2024 17:19:21 +0800
-Subject: [PATCH] OHPC X86.
-
-Change-Id: I2ea76c1624d400a0459a7bb1141f718c01dba38f
----
- services/init/init_common_service.c |  3 ++-
- services/init/standard/device.c     | 28 ++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+), 1 deletion(-)
-
 diff --git a/services/init/init_common_service.c b/services/init/init_common_service.c
-index 3472691f..bc63e44f 100644
+index 13d0e6e..50bae23 100644
 --- a/services/init/init_common_service.c
 +++ b/services/init/init_common_service.c
-@@ -834,7 +834,8 @@ void ServiceReap(Service *service)
+@@ -852,7 +852,8 @@ void ServiceReap(Service *service)
              service->pid = tmp;
              ServiceReapHookExecute(service);
              service->pid = -1;
@@ -24,7 +13,7 @@ index 3472691f..bc63e44f 100644
      } else if (!(service->attribute & SERVICE_ATTR_NEED_RESTART)) {
          if (!CalculateCrashTime(service, service->crashTime, service->crashCount)) {
 diff --git a/services/init/standard/device.c b/services/init/standard/device.c
-index e01ce5dc..9f1e762f 100644
+index e01ce5d..9f1e762 100644
 --- a/services/init/standard/device.c
 +++ b/services/init/standard/device.c
 @@ -94,6 +94,34 @@ static void CreateDeviceNode(void)
@@ -62,6 +51,18 @@ index e01ce5dc..9f1e762f 100644
  }
  
  static void EnableDevKmsg(void)
--- 
-2.34.1
-
+diff --git a/services/sandbox/system-sandbox64.json b/services/sandbox/system-sandbox64.json
+index bb2c774..811a7ea 100644
+--- a/services/sandbox/system-sandbox64.json
++++ b/services/sandbox/system-sandbox64.json
+@@ -96,6 +96,10 @@
+             "src-path" : "/vendor",
+             "sandbox-path" : "/chipset",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/vendor",
++            "sandbox-path" : "/vendor",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
+         }, {
+             "src-path" : "/chip_prod",
+             "sandbox-path" : "/chip_prod",
