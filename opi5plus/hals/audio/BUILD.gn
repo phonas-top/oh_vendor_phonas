@@ -17,7 +17,7 @@ ohos_prebuilt_etc("hdf_audio_effect_json") {
   source = "audio_effect.json"
 
   relative_install_dir = "hdfconfig"
-  install_images = [ chip_prod_base_dir ]
+  install_images = [ chipset_base_dir ]
   subsystem_name = "hdf"
   part_name = "product_opi5plus"
 }
