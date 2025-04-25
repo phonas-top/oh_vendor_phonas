@@ -19,7 +19,7 @@
                 <pipe name="primary_output" role="output">
                     <paProp lib="libmodule-hdi-sink.z.so" role="sink" fixed_latency="1" render_in_idle_state="1" moduleName="Speaker"/>
                     <streamProps>
-                        <streamProp format="s16le" sampleRates="44100" channelLayout="CH_LAYOUT_STEREO" bufferSize="4096"/>
+                        <streamProp format="s16le" sampleRates="44100" channelLayout="CH_LAYOUT_STEREO" bufferSize="1024"/>
                     </streamProps>
                     <attributes>
                         <attribute name="preload" value="true"/>
@@ -28,7 +28,7 @@
                 <pipe name="primary_input" role="input">
                     <paProp lib="libmodule-hdi-source.z.so" role="source" moduleName="Built_in_mic"/>
                     <streamProps>
-                        <streamProp format="s16le" sampleRates="44100" channelLayout="CH_LAYOUT_STEREO" bufferSize="16384"/>
+                        <streamProp format="s16le" sampleRates="44100" channelLayout="CH_LAYOUT_STEREO" bufferSize="19200"/>
                     </streamProps>
                 </pipe>
             </pipes>
