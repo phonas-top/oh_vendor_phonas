@@ -235,6 +235,18 @@
           ]
         }
       ]
+    },
+    {
+      "subsystem": "resourceschedule",
+      "components": [
+        {
+          "component": "memmgr",
+          "features": [
+            "memmgr_purgeable_memory = false",
+            "memmgr_hyperhold_memory = false"
+          ]
+        }
+      ]
     }
   ]
 }
