@@ -105,10 +105,10 @@ group("common_app_group") {
   } else {
     # pad ui
     deps = [
-      # ":launcher_pad",
-      # ":launcher_settings_pad",
-      "//applications/standard/hap:launcher_hap",
-      "//applications/standard/hap:launcher_settings_hap",
+      ":launcher_pad",
+      ":launcher_settings_pad",
+      # "//applications/standard/hap:launcher_hap",
+      # "//applications/standard/hap:launcher_settings_hap",
       ":SystemUI_pad",
       ":SystemUI-ControlPanel_pad",
       ":SystemUI-NavigationBar_pad",
