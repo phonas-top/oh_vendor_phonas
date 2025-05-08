@@ -24,19 +24,6 @@
       ]
     },
     {
-      "subsystem": "communication",
-      "components": [
-        {
-          "component": "netmanager_ext",
-          "features": []
-        },
-        {
-          "component": "bluetooth_service",
-          "features": []
-        }
-      ]
-    },
-    {
       "subsystem": "opc_soc_products",
       "components": [
         {
@@ -64,6 +51,18 @@
     {
       "subsystem": "hdf",
       "components": [
+        {
+          "component": "drivers_interface_ril",
+          "features": []
+        },
+        {
+          "component": "drivers_peripheral_ril",
+          "features":[]
+        },
+        {
+          "component": "drivers_interface_bluetooth",
+          "features": []
+        },
         {
           "component": "drivers_interface_audio",
           "features": []
@@ -94,13 +93,16 @@
           "component": "drivers_peripheral_wlan",
           "features": [
             "drivers_peripheral_wlan_feature_enable_HDF_NL80211 = true",
-            "drivers_peripheral_wlan_feature_enable_HDF_UT = false"
+            "drivers_peripheral_wlan_feature_enable_HDF_UT = false",
+            "drivers_peripheral_wlan_feature_vendor = default",
+            "drivers_peripheral_wlan_p2p_name = p2p-dev-wlan0"
           ]
         },
         {
           "component": "hdf_core",
           "features": [
-            "hdf_core_platform_test_support = true"
+            "hdf_core_platform_test_support = true",
+            "hdf_core_default_peripheral_config = false"
           ]
         }
       ]
@@ -140,12 +142,19 @@
       "subsystem": "communication",
       "components": [
         {
+          "component": "netmanager_ext",
+          "features": []
+        },
+        {
+          "component": "bluetooth_service",
+          "features": []
+        },
+        {
           "component": "wifi",
           "features": [
             "wifi_feature_non_seperate_p2p = true",
             "wifi_feature_non_hdf_driver = true",
-            "wifi_feature_p2p_random_mac_addr = false",
-            "wifi_feature_with_hdi_chip_supported = false"
+            "wifi_feature_p2p_random_mac_addr = false"
          ]
         }
       ]
@@ -190,6 +199,32 @@
           "features": [
             "wpa_supplicant_driver_nl80211 = true"
           ]
+        },
+        {
+          "component": "noto-cjk",
+          "features": []
+        },
+        {
+          "component": "notofonts",
+          "features": []
+        },
+        {
+          "component": "tex-hyphen",
+          "features": []
+        },
+        {
+          "component": "qrcodegen",
+          "features": [
+            "qrcodegen_feature_ace_engine_qrcode_able = true"
+          ]
+        },
+        {
+          "component": "alsa-lib",
+          "features": []
+        },
+        {
+          "component": "alsa-utils",
+          "features": []
         }
       ]
     },
@@ -208,7 +243,10 @@
         {
           "component": "usb_manager",
           "features": [
-            "usb_manager_feature_pop_up_func_switch_model = false"
+            "usb_manager_feature_pop_up_func_switch_model = false",
+            "usb_manager_feature_host = true",
+            "usb_manager_feature_device = true",
+            "usb_manager_feature_port = true"
           ]
         }
       ]
@@ -247,8 +285,29 @@
         {
           "component": "hiview",
           "features": [
+            "hiview_feature_bbox_userspace = true",
             "hiview_enable_leak_detector = true",
             "hiview_enable_performance_monitor = true"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem": "ability",
+      "components": [
+        {
+          "component": "idl_tool",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "telephony",
+      "components": [
+        {
+          "component": "core_service",
+          "syscap": [
+            "SystemCapability.Telephony.CoreService.Esim = false"
           ]
         }
       ]
