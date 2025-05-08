@@ -1,11 +1,6 @@
 {
     "adapters": [
         {
-            "name": "dp",
-            "cardId": 0,
-            "cardName": "rockchipdp0"
-        },
-        {
             "name": "primary",
             "cardId": 1,
             "cardName": "rockchipes8388"

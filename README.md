@@ -4,14 +4,14 @@
 树莓派4B  
 小米6  
 小米POCO F1  
-香橙派5Plus  
+香橙派5Plus/Ultra  
 FILY F12  
 
 
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 5.0.3 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.0.3-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 5.1.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.1.0-release.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -50,11 +50,11 @@ source ~/.bashrc            # 应用环境变量
 
 ```
 export WORK_SPACE=/home/xxx/OpenHarmony #替换成自己定义的workspace路径
-export PROJ_ROOT=$WORK_SPACE/5.0-Release
+export PROJ_ROOT=$WORK_SPACE/5.1-Release
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.0.3-Release --no-repo-verify
+repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.1.0-Release --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
@@ -74,12 +74,12 @@ bash build/prebuilts_download.sh
 ## 2.1 下载适配源码
 进到项目根目录，下载设备源码：
 ```
-git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
-git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
-git clone -b OpenHarmony-5.0.3-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
+git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
+git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
+git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
 
-#下载香橙派5Plus内核
-git clone -b OpenHarmony-5.0.3-Release https://gitcode.com/diemit/linux-orangepi kernel/linux/linux-5.10-opi
+#下载香橙派5Plus/Ultra内核
+git clone -b OpenHarmony-5.0.3-Release-160 https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
 
 #下载FILY F12内核
 git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
@@ -90,8 +90,12 @@ git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/
 
 代码修改说明：
 
-#香橙派5Plus因为我使用的显示器为4k分辨率，dpi参数较高，
-编译前需要修改以下文件，修改dpi参数
+#香橙派5Plus因为我默认使用了5.5寸LCD触摸屏，HDMI输出会镜像触屏比例显示，显示异常的可以修改以下文件
+
+device/board/opc/opi5plus/kernel/build_kernel.sh
+注释掉patch -p1 < ${KERNEL_PATCH_PATH}/0001-enable-lcd.patch
+
+另外根据自己显示器比例修改dpi参数
 
 vendor/opc/opi5plus/custom_conf/window/display_manager_config.xml
 
