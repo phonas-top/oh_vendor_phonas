@@ -55,6 +55,9 @@ patch -p1 < $CURRENT_DIR/drivers/peripheral/0001-OHPC-X86.patch
 # cd $SOURCE_ROOT_DIR/foundation/ability/ability_runtime
 # patch -p1 < $CURRENT_DIR/foundation/ability/ability_runtime/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/foundation/distributeddatamgr/datamgr_service
+patch -p1 < $CURRENT_DIR/foundation/distributeddatamgr/datamgr_service/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/foundation/filemanagement/storage_service
 patch -p1 < $CURRENT_DIR/foundation/filemanagement/storage_service/0001-OHPC-X86.patch
 
