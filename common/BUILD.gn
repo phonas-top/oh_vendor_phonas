@@ -87,7 +87,7 @@ ohos_prebuilt_etc("SystemUI-ScreenLock_pad") {
 }
 
 ohos_prebuilt_etc("Setting_pad") {
-  source = "//vendor/opc/common/hap/Setting.hap"
+  source = "//vendor/opc/common/hap/Settings.hap"
   module_install_dir = "app/com.ohos.settings"
   part_name = "prebuilt_hap"
 }
