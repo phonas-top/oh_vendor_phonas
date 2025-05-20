@@ -1,13 +1,13 @@
-diff --git a/ohos_adapter/BUILD.gn b/ohos_adapter/BUILD.gn
-index 2932e42..3999172 100644
---- a/ohos_adapter/BUILD.gn
-+++ b/ohos_adapter/BUILD.gn
-@@ -39,7 +39,7 @@ ohos_shared_library("nweb_ohos_adapter") {
-   } else if (target_cpu == "x86_64") {
-     libs = [
-       "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/x86_64-linux-ohos/libbundle_ndk.z.so",
--      "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_drawing.so",
-+      "//prebuilts/ohos-sdk/linux/15/native/sysroot/usr/lib/x86_64-linux-ohos/libnative_drawing.so",
-     ]
-   }
+diff --git a/ohos_nweb/BUILD.gn b/ohos_nweb/BUILD.gn
+index 6099676..3d943d5 100644
+--- a/ohos_nweb/BUILD.gn
++++ b/ohos_nweb/BUILD.gn
+@@ -23,7 +23,7 @@ if (target_cpu == "arm64") {
+   web_source = "prebuilts/arm/ArkWebCore.hap"
+   defines = []
+ } else if (target_cpu == "x86_64") {
+-  web_source = "prebuilts/arm64/ArkWebCore.hap"
++  web_source = "//vendor/opc/common/hap/ArkWebCore-x86_64.hap"
+   defines = [ "webview_x86_64" ]
+ }
  
