@@ -79,6 +79,9 @@ patch -p1 < $CURRENT_DIR/foundation/multimedia/image_framework/0001-OHPC-X86.pat
 # cd $SOURCE_ROOT_DIR/foundation/multimodalinput/input
 # patch -p1 < $CURRENT_DIR/foundation/multimodalinput/input/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/third_party/e2fsprogs
+patch -p1 < $CURRENT_DIR/third_party/e2fsprogs/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/third_party/lzma
 patch -p1 < $CURRENT_DIR/third_party/lzma/0001-OHPC-X86.patch
 
