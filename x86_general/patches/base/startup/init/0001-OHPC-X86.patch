@@ -178,6 +178,18 @@ index e01ce5d..d3b0bec 100644
  }
  
  static void EnableDevKmsg(void)
+diff --git a/services/init/standard/init_firststage.c b/services/init/standard/init_firststage.c
+index 4f285a8..417d786 100755
+--- a/services/init/standard/init_firststage.c
++++ b/services/init/standard/init_firststage.c
+@@ -99,6 +99,7 @@ static void MountRequiredPartitions(void)
+     Fstab *fstab = LoadRequiredFstab();
+     char **devices = (fstab != NULL) ? GetRequiredDevices(*fstab, &requiredNum) : NULL;
+     if (devices != NULL && requiredNum > 0) {
++        sleep(5);
+         int ret = StartUeventd(devices, requiredNum);
+         if (ret == 0) {
+             ret = MountRequriedPartitions(fstab);
 diff --git a/services/sandbox/system-sandbox64.json b/services/sandbox/system-sandbox64.json
 index 6bb3bf2..317dc48 100644
 --- a/services/sandbox/system-sandbox64.json
