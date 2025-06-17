@@ -218,6 +218,7 @@ bypass_netmanager_base = [
   "net_policy_manager_if",
   "socket_permission",
   "netconn_ndk",
+  "netsys_controller_static",
 ]
 
 # camera_framework : //foundation/multimedia/camera_framework
@@ -405,6 +406,7 @@ bypass_user_auth_framework = [
   "iam_thread_pool",
   "iam_utils",
   "iam_test",
+  "iam_inner_api",
   "userauthextensionability_napi",
   "user_auth_extension",
   "user_auth_extension_module",
@@ -498,6 +500,9 @@ bypass_time_service = [ "time_system_ability_static" ]
 # imf : //base/inputmethod/imf
 bypass_imf = [
   "inputmethod_client",  # client target, not required to enable cfi
+  "inputmethod_client_fuzz_static",  # test target, not required to enable cfi
+  "inputmethod_ability_fuzz_static",  # test target, not required to enable cfi
+  "inputmethod_fuzztest_common",  # test target, not required to enable cfi
 ]
 
 # location : //base/location
@@ -1318,6 +1323,7 @@ bypass_soc_perf = [ "socperf_test" ]
 bypass_update_service = [
   "update",
   "updateservice",
+  "update_session",
 ]
 
 # graphic_2d : //foundation/graphic/graphic_2d
@@ -1498,6 +1504,7 @@ bypass_graphic_2d = [
   "rs_graphic_test_src",
   "rs_graphic_test",
   "rs_graphic_test_main",
+  "font_asset",
 ]
 
 # security_component_manager : //base/security/security_component_manager
@@ -1506,6 +1513,8 @@ bypass_security_component_manager = [
   "security_component_no_cfi_enhance_adapter_src_set",
   "security_component_no_cfi_framework_src_set",
   "security_component_no_cfi_enhance_sdk_src_set",
+  "sec_comp_service_stub_no_cfi",
+  "sec_comp_no_cfi_service_proxy",
 ]
 
 # distributed_bundle_framework : //foundation/bundlemanager/distributed_bundle_framework

@@ -101,7 +101,7 @@
         {
           "component": "hdf_core",
           "features": [
-            "hdf_core_platform_test_support = true",
+            "hdf_core_platform_test_support = false",
             "hdf_core_default_peripheral_config = false"
           ]
         }
@@ -143,7 +143,10 @@
       "components": [
         {
           "component": "netmanager_ext",
-          "features": []
+          "features": [],
+          "syscap": [
+            "SystemCapability.Communication.NetManager.NetFirewall = false"
+          ]
         },
         {
           "component": "bluetooth_service",
@@ -169,6 +172,10 @@
             "audio_framework_feature_opensl_es = true",
             "audio_framework_feature_support_os_account = false"
           ]
+        },
+        {
+          "component": "video_processing_engine",
+          "features": []
         }
       ]
     },
@@ -220,6 +227,16 @@
         },
         {
           "component": "alsa-lib",
+          "features": [
+            "alsa_lib_feature_config_enable = true"
+          ]
+        },
+        {
+          "component": "protobuf",
+          "features": []
+        },
+        {
+          "component": "libusb",
           "features": []
         },
         {
@@ -260,6 +277,10 @@
             "graphic_2d_feature_rs_enable_eglimage = true",
             "graphic_2d_feature_use_texgine = true"
           ]
+        },
+        {
+          "component": "graphics_effect",
+          "features": []
         },
         {
           "component": "graphic_surface",
