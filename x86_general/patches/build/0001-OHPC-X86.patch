@@ -26,10 +26,18 @@ index 26b10a17..e59de7c2 100755
    }
  
 diff --git a/ohos/images/build_image.py b/ohos/images/build_image.py
-index d0ebca52..cca9ede7 100755
+index d0ebca52..0ddb0f4d 100755
 --- a/ohos/images/build_image.py
 +++ b/ohos/images/build_image.py
-@@ -48,7 +48,7 @@ def _prepare_root(system_path: str, target_cpu: str):
+@@ -41,6 +41,7 @@ def _prepare_root(system_path: str, target_cpu: str):
+     _dir_list = [
+         'config', 'dev', 'proc', 'sys', 'updater', 'system', 'vendor', 'data', 'chip_ckm',
+         'storage', 'mnt', 'tmp', 'sys_prod', 'chip_prod', 'module_update', 'eng_system', 'eng_chipset'
++        'run', 'var', 'opt', 'usr'
+     ]
+     for _dir_name in _dir_list:
+         os.makedirs(os.path.join(root_dir, _dir_name), exist_ok=True)
+@@ -48,7 +49,7 @@ def _prepare_root(system_path: str, target_cpu: str):
      os.symlink('/system/bin/init', os.path.join(root_dir, 'init'))
      os.symlink('/system/etc', os.path.join(root_dir, 'etc'))
      os.symlink('/vendor', os.path.join(root_dir, 'chipset'))

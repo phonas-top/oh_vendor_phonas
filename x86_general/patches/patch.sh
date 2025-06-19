@@ -19,6 +19,9 @@ SOURCE_ROOT_DIR=$CURRENT_DIR/../../../../
 cd $SOURCE_ROOT_DIR/arkcompiler/runtime_core
 patch -p1 < $CURRENT_DIR/arkcompiler/runtime_core/0001-OHPC-X86.patch
 
+cd $SOURCE_ROOT_DIR/base/security/selinux_adapter
+patch -p1 < $CURRENT_DIR/base/security/selinux_adapter/0001-OHPC-X86.patch
+
 cd $SOURCE_ROOT_DIR/base/hiviewdfx/faultloggerd
 patch -p1 < $CURRENT_DIR/base/hiviewdfx/faultloggerd/0001-OHPC-X86.patch
 
