@@ -11,7 +11,7 @@ FILY F12
 <mark>**最新版本适配情况请查看组织首页状态**<mark>
 
 #### 介绍
-该项目介绍，如何编译运行 [OpenHarmony 5.1.0 Release](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v5.1.0-release.md)标准系统。  
+该项目介绍，如何编译运行 [OpenHarmony 6.0 Beta1](https://gitee.com/openharmony/docs/blob/master/zh-cn/release-notes/OpenHarmony-v6.0-beta1.md)标准系统。  
 
 # 搭建开发环境
 ## 1.1 硬件环境
@@ -45,16 +45,16 @@ export PATH=~/bin:$PATH     # 在环境变量的最后添加一行repo路径信�
 source ~/.bashrc            # 应用环境变量
 ```
 
-## 1.3 获取OpenHarmony标准系统源码
+## 1.3 获取整合好的OpenHarmony标准系统源码
 通过repo + ssh 下载（需注册公钥，请参考[码云帮助中心](https://gitee.com/help/articles/4191)）。
 
 ```
 export WORK_SPACE=/home/xxx/OpenHarmony #替换成自己定义的workspace路径
-export PROJ_ROOT=$WORK_SPACE/5.1-Release
+export PROJ_ROOT=$WORK_SPACE/60b1
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v5.1.0-Release --no-repo-verify
+repo init -u https://gitee.com/ohos-porting-communities/manifest.git -b OpenHarmony-6.0-Beta1 --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
@@ -70,25 +70,13 @@ cd $PROJ_ROOT
 bash build/prebuilts_download.sh
 ```
 
-# 设备代码下载与整合
-## 2.1 下载适配源码
-进到项目根目录，下载设备源码：
-```
-git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/vendor_opc.git vendor/opc
-git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/device_board_opc.git device/board/opc
-git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/device_soc_opc.git device/soc/opc
+# 代码调整（可选）
 
-#下载香橙派5Plus/Ultra内核
-git clone -b OpenHarmony-5.1.0-Release https://gitee.com/ohos-porting-communities/linux_5.10_opi.git kernel/linux/linux-5.10-opi
 
-#下载FILY F12内核
-git clone -b OpenHarmony-5.0-Release https://gitee.com/ohos-porting-communities/kernel_linux_5.10_f12.git kernel/linux/linux-5.10-f12
-
-```
-### 根据编译的机型，选择合并补丁或适当修改源码：
+### 根据编译的机型，适当修改源码：
 ```
 
-代码修改说明：
+代码修改举例说明：
 
 #香橙派5Plus因为我默认使用了5.5寸LCD触摸屏，HDMI输出会镜像触屏比例显示，显示异常的可以修改以下文件
 
@@ -107,9 +95,6 @@ vendor/opc/opi5plus/custom_conf/window/display_manager_config.xml
 ```
 cd $PROJ_ROOT  
 
-OpenHarmony 64bit系统编译问题，补丁修复统一使用x86补丁
-cd vendor/opc/x86_general/patches
-sh patch.sh
 
 #香橙派5Plus
 ./build.sh --product-name opi5plus --ccache
@@ -141,6 +126,7 @@ $PROJ_ROOT/out/opi5plus/packages/phone/images/ramdisk.img
 
 ~~## 3.2 额外镜像编译
 编译好OpenHarmony的文件之后使用以下命令内核并打包手机boot.img/树莓派4B完整镜像~~
+
 ```
 #小米POCO F1
 cd device/board/opc/beryllium/kernel
@@ -173,7 +159,7 @@ x86镜像烧写
 boot	500M	fat32
 system	3G	    ext4
 vendor	500M	ext4
-data	3G	    ext4
+data	5G	    ext4
 
 4、直接复制device/board/opc/x86_general/loader文件夹内容到boot分区根目录
 
