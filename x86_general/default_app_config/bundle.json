@@ -33,7 +33,6 @@
         "build": {
             "sub_component": [
                 "//foundation/communication/netmanager_ext/frameworks/vpn_dialog/dialog_ui/vpn_dialog:dialog_hap",
-                "//applications/standard/applications_auth_widget:auth_widget",
                 "//vendor/opc/common:common_app_group"
             ],
             "inner_kits": [],
