@@ -136,6 +136,7 @@ group("common_app_group") {
     "//applications/standard/hap:settings_faceauth_hap",
     "//applications/standard/hap:settings_hap",
     "//applications/standard/hap:audiopicker_hap",
+    "//applications/standard/admin_provisioning:adminprovisioning_hap",
   ]
 
   if (!is_use_phone_ui) {
