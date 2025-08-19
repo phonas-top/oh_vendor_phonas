@@ -52,6 +52,10 @@
       "subsystem": "hdf",
       "components": [
         {
+          "component": "drivers_interface_lpplayer",
+          "features":[]
+        },
+        {
           "component": "drivers_interface_ril",
           "features": []
         },
@@ -176,6 +180,12 @@
         {
           "component": "video_processing_engine",
           "features": []
+        },
+        {
+          "component": "image_framework",
+          "features": [
+            "image_framework_feature_upgrade_skia = true"
+          ]
         }
       ]
     },
@@ -196,6 +206,10 @@
       "subsystem": "thirdparty",
       "components": [
         {
+          "component": "rust_libc",
+          "features": []
+        },
+        {
           "component": "libuv",
           "features": [
             "libuv_use_ffrt = true"
@@ -206,6 +220,10 @@
           "features": [
             "wpa_supplicant_driver_nl80211 = true"
           ]
+        },
+        {
+          "component": "pcre2",
+          "features": []
         },
         {
           "component": "noto-cjk",
@@ -236,7 +254,25 @@
           "features": []
         },
         {
+          "component": "abseil-cpp",
+          "features": []
+        },
+        {
           "component": "libusb",
+          "features": []
+        },
+        {
+          "component": "skia",
+          "features": [
+            "skia_feature_upgrade = true"
+          ]
+        },
+        {
+          "component": "optimized_routines",
+          "features": []
+        },
+        {
+          "component": "typescript",
           "features": []
         },
         {
@@ -272,7 +308,8 @@
           "component": "graphic_2d",
           "features": [
             "graphic_2d_feature_rs_enable_eglimage = true",
-            "graphic_2d_feature_use_texgine = true"
+            "graphic_2d_feature_use_texgine = true",
+            "graphic_2d_feature_upgrade_skia = true"
           ]
         },
         {
@@ -285,6 +322,10 @@
         },
         {
           "component": "graphic_3d",
+          "features": []
+        },
+        {
+          "component": "graphic_utils_lite",
           "features": []
         },
         {
@@ -327,6 +368,33 @@
           "syscap": [
             "SystemCapability.Telephony.CoreService.Esim = false"
           ]
+        }
+      ]
+    },
+    {
+      "subsystem": "sdk",
+      "components": [
+        {
+          "component": "sdk",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "global",
+      "components": [
+        {
+          "component": "font_manager",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "developtools",
+      "components": [
+        {
+          "component": "ace_ets2bundle",
+          "features": []
         }
       ]
     }
