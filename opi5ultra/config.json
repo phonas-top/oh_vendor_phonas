@@ -24,19 +24,6 @@
       ]
     },
     {
-      "subsystem": "communication",
-      "components": [
-        {
-          "component": "netmanager_ext",
-          "features": []
-        },
-        {
-          "component": "bluetooth_service",
-          "features": []
-        }
-      ]
-    },
-    {
       "subsystem": "opc_soc_products",
       "components": [
         {
@@ -52,7 +39,8 @@
           "component": "ace_engine",
           "features": [
             "ace_engine_feature_enable_accessibility = true",
-            "ace_engine_feature_enable_web = true"
+            "ace_engine_feature_enable_web = true",
+            "ace_engine_feature_enable_upgrade_skia = true"
           ]
         },
         {
@@ -64,6 +52,22 @@
     {
       "subsystem": "hdf",
       "components": [
+        {
+          "component": "drivers_interface_lpplayer",
+          "features":[]
+        },
+        {
+          "component": "drivers_interface_ril",
+          "features": []
+        },
+        {
+          "component": "drivers_peripheral_ril",
+          "features":[]
+        },
+        {
+          "component": "drivers_interface_bluetooth",
+          "features": []
+        },
         {
           "component": "drivers_interface_audio",
           "features": []
@@ -94,13 +98,16 @@
           "component": "drivers_peripheral_wlan",
           "features": [
             "drivers_peripheral_wlan_feature_enable_HDF_NL80211 = true",
-            "drivers_peripheral_wlan_feature_enable_HDF_UT = false"
+            "drivers_peripheral_wlan_feature_enable_HDF_UT = false",
+            "drivers_peripheral_wlan_feature_vendor = default",
+            "drivers_peripheral_wlan_p2p_name = p2p-dev-wlan0"
           ]
         },
         {
           "component": "hdf_core",
           "features": [
-            "hdf_core_platform_test_support = true"
+            "hdf_core_platform_test_support = false",
+            "hdf_core_default_peripheral_config = false"
           ]
         }
       ]
@@ -140,12 +147,22 @@
       "subsystem": "communication",
       "components": [
         {
+          "component": "netmanager_ext",
+          "features": [],
+          "syscap": [
+            "SystemCapability.Communication.NetManager.NetFirewall = false"
+          ]
+        },
+        {
+          "component": "bluetooth_service",
+          "features": []
+        },
+        {
           "component": "wifi",
           "features": [
             "wifi_feature_non_seperate_p2p = true",
             "wifi_feature_non_hdf_driver = true",
-            "wifi_feature_p2p_random_mac_addr = false",
-            "wifi_feature_with_hdi_chip_supported = false"
+            "wifi_feature_p2p_random_mac_addr = false"
          ]
         }
       ]
@@ -159,6 +176,16 @@
             "audio_framework_feature_dtmf_tone = true",
             "audio_framework_feature_opensl_es = true",
             "audio_framework_feature_support_os_account = false"
+          ]
+        },
+        {
+          "component": "video_processing_engine",
+          "features": []
+        },
+        {
+          "component": "image_framework",
+          "features": [
+            "image_framework_feature_upgrade_skia = true"
           ]
         }
       ]
@@ -180,6 +207,10 @@
       "subsystem": "thirdparty",
       "components": [
         {
+          "component": "rust_libc",
+          "features": []
+        },
+        {
           "component": "libuv",
           "features": [
             "libuv_use_ffrt = true"
@@ -190,6 +221,64 @@
           "features": [
             "wpa_supplicant_driver_nl80211 = true"
           ]
+        },
+        {
+          "component": "pcre2",
+          "features": []
+        },
+        {
+          "component": "noto-cjk",
+          "features": []
+        },
+        {
+          "component": "notofonts",
+          "features": []
+        },
+        {
+          "component": "tex-hyphen",
+          "features": []
+        },
+        {
+          "component": "qrcodegen",
+          "features": [
+            "qrcodegen_feature_ace_engine_qrcode_able = true"
+          ]
+        },
+        {
+          "component": "alsa-lib",
+          "features": [
+            "alsa_lib_feature_config_enable = true"
+          ]
+        },
+        {
+          "component": "protobuf",
+          "features": []
+        },
+        {
+          "component": "abseil-cpp",
+          "features": []
+        },
+        {
+          "component": "libusb",
+          "features": []
+        },
+        {
+          "component": "skia",
+          "features": [
+            "skia_feature_upgrade = true"
+          ]
+        },
+        {
+          "component": "optimized_routines",
+          "features": []
+        },
+        {
+          "component": "typescript",
+          "features": []
+        },
+        {
+          "component": "alsa-utils",
+          "features": []
         }
       ]
     },
@@ -208,7 +297,10 @@
         {
           "component": "usb_manager",
           "features": [
-            "usb_manager_feature_pop_up_func_switch_model = false"
+            "usb_manager_feature_pop_up_func_switch_model = false",
+            "usb_manager_feature_host = true",
+            "usb_manager_feature_device = true",
+            "usb_manager_feature_port = true"
           ]
         }
       ]
@@ -220,8 +312,13 @@
           "component": "graphic_2d",
           "features": [
             "graphic_2d_feature_rs_enable_eglimage = true",
-            "graphic_2d_feature_use_texgine = true"
+            "graphic_2d_feature_use_texgine = true",
+            "graphic_2d_feature_upgrade_skia = true"
           ]
+        },
+        {
+          "component": "graphics_effect",
+          "features": []
         },
         {
           "component": "graphic_surface",
@@ -229,6 +326,10 @@
         },
         {
           "component": "graphic_3d",
+          "features": []
+        },
+        {
+          "component": "graphic_utils_lite",
           "features": []
         },
         {
@@ -247,9 +348,57 @@
         {
           "component": "hiview",
           "features": [
+            "hiview_feature_bbox_userspace = true",
             "hiview_enable_leak_detector = true",
             "hiview_enable_performance_monitor = true"
           ]
+        }
+      ]
+    },
+    {
+      "subsystem": "ability",
+      "components": [
+        {
+          "component": "idl_tool",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "telephony",
+      "components": [
+        {
+          "component": "core_service",
+          "syscap": [
+            "SystemCapability.Telephony.CoreService.Esim = false"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem": "sdk",
+      "components": [
+        {
+          "component": "sdk",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "global",
+      "components": [
+        {
+          "component": "font_manager",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "developtools",
+      "components": [
+        {
+          "component": "ace_ets2bundle",
+          "features": []
         }
       ]
     }
