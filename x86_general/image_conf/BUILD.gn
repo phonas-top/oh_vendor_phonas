@@ -18,6 +18,7 @@ ohos_copy("image_conf") {
     "ramdisk_image_conf.txt",
     "system_image_conf.txt",
     "vendor_image_conf.txt",
+    "userdata_image_conf.txt",
   ]
   outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
 }
