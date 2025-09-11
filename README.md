@@ -175,6 +175,29 @@ sudo dd if=vendor.img of=/dev/sdx3 bs=1M
 7、插入电脑，BIOS选择U盘启动
 ```
 
+# X86 QEMU运行
+1、到qemu官网下载并安装qemu-w64-setup-20250422.exe或其他版本，qemu加速依赖hyper-v，需自己检查是否打开  
+2、使用管理员权限打开终端，输入【Set-ExecutionPolicy RemoteSigned】，打开windows powershell  
+3、新建oh_qemu，oh_qemu/system-image文件夹，  
+将系统镜像复制到system-image文件夹中，  
+复制vendor/opc/x86_general/qemu_x86_run_windows.ps1到oh_qemu
+
+目录结构如下
+```
+oh_qemu
+│  qemu_x86_run_windows.ps1
+│
+└─system-image
+        bzImage
+        eng_system.img
+        ramdisk.img
+        system.img
+        updater.img
+        userdata.img
+        vendor.img
+```
+4、运行oh_qemu/qemu_x86_run_windows.ps1
+
 # 开源许可协议  
 Apache 2.0  
 
