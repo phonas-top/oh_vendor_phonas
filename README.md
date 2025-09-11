@@ -108,6 +108,9 @@ cd $PROJ_ROOT
 #X86 general
 ./build.sh --product-name x86_general --ccache
 
+#X86 qemu
+./build.sh --product-name x86_general --ccache --gn-args=is_qemu=true
+
 ```
  编译成功提示:
 ```
