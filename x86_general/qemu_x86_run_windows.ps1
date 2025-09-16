@@ -22,4 +22,5 @@ qemu-system-x86_64.exe -name OHemu `
 -device virtio-keyboard-pci `
 -device es1370 `
 -k en-us `
+-netdev user,id=net0,hostfwd=tcp::55555-:55555 -device e1000,netdev=net0 `
 -display sdl,gl=off
