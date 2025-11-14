@@ -24,6 +24,7 @@
 | 香橙派5Plus | 5.1.0R | OK | - | OK  |  OK  |    | OK  | -  | OK  |   |  OK |
 | x86_general | 5.1.0R | OK | OK | OK  |  OK  |    | OK  | OK  |   |   |   |
 | x86_general | 6.0R | OK | OK | OK  |  OK  |    | OK  | OK  |   |   |   |
+| 香橙派5Plus | 6.0R | OK | OK | OK  |  OK  |    | OK  | -  |   |   |  OK |
 
 *P代表当前部分可用，还需要完善
 x86_general 主要在GPD Win4上测试，6.0R开始x86支持qemu运行
