@@ -9,7 +9,7 @@
   "api_version": 8,
   "enable_ramdisk": true,
   "enable_absystem": false,
-  "build_selinux": false,
+  "build_selinux": true,
   "build_seccomp": true,
   "device_stack_size": 8388608,
   "inherit": [ "productdefine/common/inherit/rich.json", "productdefine/common/inherit/chipset_common.json" ],
@@ -19,7 +19,9 @@
       "components": [
         {
           "component": "selinux_adapter",
-          "features": []
+          "features": [
+            "selinux_adapter_enforce = false"
+          ]
         }
       ]
     },
@@ -50,6 +52,17 @@
       ]
     },
     {
+      "subsystem": "developtools",
+      "components": [
+        {
+          "component": "smartperf_host",
+          "features": [
+            "smartperf_host_device = true"
+          ]
+        }
+      ]
+    },
+    {
       "subsystem": "hdf",
       "components": [
         {
@@ -70,7 +83,9 @@
         },
         {
           "component": "drivers_interface_audio",
-          "features": []
+          "features": [
+            "drivers_interface_audio_community = true"
+          ]
         },
         {
           "component": "drivers_peripheral_audio",
@@ -109,6 +124,14 @@
             "hdf_core_platform_test_support = false",
             "hdf_core_default_peripheral_config = false"
           ]
+        },
+        {
+          "component": "drivers_tools",
+          "features": []
+        },
+        {
+          "component": "drivers_adapter",
+          "features": []
         }
       ]
     },
@@ -175,7 +198,8 @@
           "features": [
             "audio_framework_feature_dtmf_tone = true",
             "audio_framework_feature_opensl_es = true",
-            "audio_framework_feature_support_os_account = false"
+            "audio_framework_feature_support_os_account = false",
+            "audio_framework_feature_audiosuite_support = true"
           ]
         },
         {
@@ -274,6 +298,10 @@
         },
         {
           "component": "typescript",
+          "features": []
+        },
+        {
+          "component": "libtiff",
           "features": []
         },
         {
