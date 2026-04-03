@@ -1,0 +1,29 @@
+{
+  "name": "@ohos/product_m5pis",
+  "version": "3.1",
+  "license": "Apache License 2.0",
+  "private": false,
+  "scripts": {},
+  "dirs": [""],
+  "component": {
+    "name": "product_m5pis",
+    "subsystem": "product_m5pis",
+    "syscap": [],
+    "features": [],
+    "adapted_system_type": [
+	    "small"
+        ],
+    "rom": "",
+    "ram": "",
+    "deps": {
+      "components": [],
+      "third_party": []
+    },
+    "build": {
+      "sub_component": [
+        "//vendor/opc/m5pis:m5pis",
+        "//vendor/opc/m5pis/hals/audio:hdf_audio_config"
+      ]
+    }
+  }
+}
