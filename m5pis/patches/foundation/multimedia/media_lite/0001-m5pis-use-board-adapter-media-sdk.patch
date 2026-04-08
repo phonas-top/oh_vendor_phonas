@@ -1,0 +1,13 @@
+diff --git a/services/recorder_lite/BUILD.gn b/services/recorder_lite/BUILD.gn
+index c92e785..13d5636 100755
+--- a/services/recorder_lite/BUILD.gn
++++ b/services/recorder_lite/BUILD.gn
+@@ -93,7 +93,7 @@ shared_library("recorder_impl") {
+     "-lpthread",
+   ]
+   deps = [
+-    "//device/soc/hisilicon/common/hal/media:hardware_media_sdk",
++    "${board_adapter_dir}/media:hardware_media_sdk",
+     "//foundation/multimedia/audio_lite/services:audio_capturer_impl",
+     "//foundation/multimedia/media_utils_lite:media_common",
+     "//third_party/bounds_checking_function:libsec_shared",

@@ -1,0 +1,22 @@
+diff --git a/lite/make_rootfs/rootfsimg_linux.sh b/lite/make_rootfs/rootfsimg_linux.sh
+index c05fbb6..4764075 100755
+--- a/lite/make_rootfs/rootfsimg_linux.sh
++++ b/lite/make_rootfs/rootfsimg_linux.sh
+@@ -23,6 +23,7 @@ WIN_JFFS2_TOOL=mkfs.jffs2.exe
+ VFAT_TOOL=mkfs.vfat
+ MCOPY_TOOL=mcopy
+ EXT4_TOOL=mkfs.ext4
++UBI_TOOL=mkfs.ubifs
+ INSTALL_E2FSPROGS_SH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs/install.sh
+ INSTALL_E2FSPROGS_PATH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs
+ INSTALL_E2FSPROGS_GEN_PATH=$ROOTFS_DIR/../gen/third_party/e2fsprogs
+@@ -108,6 +109,9 @@ elif [ "${FSTYPE}" = "ext4" ]; then
+         ${INSTALL_E2FSPROGS_SH} ${INSTALL_E2FSPROGS_GEN_PATH} ${INSTALL_E2FSPROGS_PATH}
+         ${EXT4_SH} ${ROOTFS_DIR} ${ROOTFS_IMG} ${CONFIG_PATH}
+     fi
++elif [ "${FSTYPE}" = "ubi" ]; then
++    tool_check ${UBI_TOOL}
++    ${UBI_TOOL} -q -o ${ROOTFS_IMG} -d ${ROOTFS_DIR} -m 2KiB -e 128KiB -c 720
+ else
+     echo "Unsupported fs type!" >&2
+ fi
