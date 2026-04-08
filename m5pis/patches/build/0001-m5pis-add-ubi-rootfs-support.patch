@@ -1,22 +1,72 @@
 diff --git a/lite/make_rootfs/rootfsimg_linux.sh b/lite/make_rootfs/rootfsimg_linux.sh
-index c05fbb6..4764075 100755
+index c05fbb6..def540d 100755
 --- a/lite/make_rootfs/rootfsimg_linux.sh
 +++ b/lite/make_rootfs/rootfsimg_linux.sh
-@@ -23,6 +23,7 @@ WIN_JFFS2_TOOL=mkfs.jffs2.exe
+@@ -23,6 +23,8 @@ WIN_JFFS2_TOOL=mkfs.jffs2.exe
  VFAT_TOOL=mkfs.vfat
  MCOPY_TOOL=mcopy
  EXT4_TOOL=mkfs.ext4
 +UBI_TOOL=mkfs.ubifs
++UBINIZE_TOOL=ubinize
  INSTALL_E2FSPROGS_SH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs/install.sh
  INSTALL_E2FSPROGS_PATH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs
  INSTALL_E2FSPROGS_GEN_PATH=$ROOTFS_DIR/../gen/third_party/e2fsprogs
-@@ -108,6 +109,9 @@ elif [ "${FSTYPE}" = "ext4" ]; then
+@@ -108,6 +110,58 @@ elif [ "${FSTYPE}" = "ext4" ]; then
          ${INSTALL_E2FSPROGS_SH} ${INSTALL_E2FSPROGS_GEN_PATH} ${INSTALL_E2FSPROGS_PATH}
          ${EXT4_SH} ${ROOTFS_DIR} ${ROOTFS_IMG} ${CONFIG_PATH}
      fi
 +elif [ "${FSTYPE}" = "ubi" ]; then
 +    tool_check ${UBI_TOOL}
-+    ${UBI_TOOL} -q -o ${ROOTFS_IMG} -d ${ROOTFS_DIR} -m 2KiB -e 128KiB -c 720
++    tool_check ${UBINIZE_TOOL}
++    UBI_VOL_NAME=$(basename "${ROOTFS_DIR}")
++    UBI_MAX_LEB_CNT=720
++    UBI_MIN_IO_SIZE=2048
++    UBI_PEB_SIZE=131072
++    UBI_SUB_PAGE_SIZE=${UBI_MIN_IO_SIZE}
++    UBI_COMPRESS_TYPE=none
++    if [ "${UBI_VOL_NAME}" = "rootfs" ]; then
++        UBI_MAX_LEB_CNT=8456
++        UBI_COMPRESS_TYPE=lzo
++    fi
++    if [ $# -ge 3 ]; then
++        UBI_MAX_LEB_CNT=$3
++    fi
++    if [ $# -ge 4 ]; then
++        UBI_MIN_IO_SIZE=$4
++    fi
++    if [ $# -ge 5 ]; then
++        UBI_PEB_SIZE=$5
++    fi
++    if [ $# -ge 6 ]; then
++        UBI_SUB_PAGE_SIZE=$6
++    fi
++    if [ $# -ge 7 ]; then
++        UBI_COMPRESS_TYPE=$7
++    fi
++    UBI_LEB_SIZE=$((UBI_PEB_SIZE - UBI_MIN_IO_SIZE * 2))
++    UBIFS_IMG=${ROOTFS_DIR}_ubifs.img
++    UBI_MKFS_ARGS=(-q -F -o "${UBIFS_IMG}" -d "${ROOTFS_DIR}" -m "${UBI_MIN_IO_SIZE}" -e "${UBI_LEB_SIZE}" -c "${UBI_MAX_LEB_CNT}")
++    if [ "${UBI_COMPRESS_TYPE}" != "none" ]; then
++        UBI_MKFS_ARGS+=(-x "${UBI_COMPRESS_TYPE}")
++    fi
++    ${UBI_TOOL} "${UBI_MKFS_ARGS[@]}"
++    UBI_CFG=${ROOTFS_DIR}_ubinize.cfg
++    cat > "${UBI_CFG}" <<EOF
++[ubifs]
++mode=ubi
++vol_id=0
++vol_type=dynamic
++vol_name=${UBI_VOL_NAME}
++vol_alignment=1
++vol_flags=autoresize
++image=${UBIFS_IMG}
++EOF
++    UBINIZE_ARGS=(-o "${ROOTFS_IMG}" -m "${UBI_MIN_IO_SIZE}" -p "${UBI_PEB_SIZE}" -v)
++    if [ "${UBI_SUB_PAGE_SIZE}" -gt 0 ]; then
++        UBINIZE_ARGS+=(-s "${UBI_SUB_PAGE_SIZE}")
++    fi
++    ${UBINIZE_TOOL} "${UBINIZE_ARGS[@]}" "${UBI_CFG}"
++    rm -f "${UBI_CFG}" "${UBIFS_IMG}"
  else
      echo "Unsupported fs type!" >&2
  fi
