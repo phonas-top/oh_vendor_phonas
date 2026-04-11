@@ -9,17 +9,19 @@
   "api_version": 8,
   "enable_ramdisk": true,
   "enable_absystem": false,
-  "build_selinux": false,
+  "build_selinux": true,
   "build_seccomp": false,
   "device_stack_size": 8388608,
-  "inherit": [ "productdefine/common/inherit/rich.json", "productdefine/common/inherit/chipset_common.json" ],
+  "inherit": [ "vendor/opc/x86_general/custom_conf/rich.json", "productdefine/common/inherit/chipset_common.json" ],
   "subsystems": [
     {
       "subsystem": "security",
       "components": [
         {
           "component": "selinux_adapter",
-          "features": []
+          "features": [
+            "selinux_adapter_enforce = false"
+          ]
         }
       ]
     },
@@ -49,6 +51,17 @@
       ]
     },
     {
+      "subsystem": "developtools",
+      "components": [
+        {
+          "component": "smartperf_host",
+          "features": [
+            "smartperf_host_device = true"
+          ]
+        }
+      ]
+    },
+    {
       "subsystem": "hdf",
       "components": [
         {
@@ -69,7 +82,9 @@
         },
         {
           "component": "drivers_interface_audio",
-          "features": []
+          "features": [
+            "drivers_interface_audio_community = true"
+          ]
         },
         {
           "component": "drivers_peripheral_audio",
@@ -108,6 +123,14 @@
             "hdf_core_platform_test_support = false",
             "hdf_core_default_peripheral_config = false"
           ]
+        },
+        {
+          "component": "drivers_tools",
+          "features": []
+        },
+        {
+          "component": "drivers_adapter",
+          "features": []
         }
       ]
     },
@@ -174,7 +197,8 @@
           "features": [
             "audio_framework_feature_dtmf_tone = true",
             "audio_framework_feature_opensl_es = true",
-            "audio_framework_feature_support_os_account = false"
+            "audio_framework_feature_support_os_account = false",
+            "audio_framework_feature_audiosuite_support = true"
           ]
         },
         {
@@ -395,10 +419,17 @@
         {
           "component": "ace_ets2bundle",
           "features": []
-        },
+        }
+      ]
+    },
+    {
+      "subsystem": "arkcompiler",
+      "components": [
         {
-         "component": "dropbear",
-         "features": []
+          "component": "runtime_core",
+          "features": [
+            "runtime_core_enable_codegen=false"
+          ]
         }
       ]
     }
