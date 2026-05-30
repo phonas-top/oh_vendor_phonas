@@ -1,0 +1,171 @@
+{
+  "version": "3.0",
+  "subsystems": [
+    {
+      "subsystem": "ability",
+      "components": [
+        { "component": "ability_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "accesscontrol",
+      "components": [
+        {
+          "component": "accesscontrol_cangjie_wrapper"
+        }
+      ]
+    },
+    {
+      "subsystem": "location",
+      "components": [
+        {
+          "component": "location_cangjie_wrapper"
+        }
+      ]
+    },
+    {
+      "subsystem": "testfwk",
+      "components": [
+        {
+          "component": "testfwk_cangjie_wrapper"
+        }
+      ]
+    },
+    {
+      "subsystem": "request",
+      "components": [
+        {
+          "component": "request_cangjie_wrapper"
+        }
+      ]
+    },
+    {
+      "subsystem": "applications",
+      "components": [ 
+        { "component": "applications_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "arkcompiler",
+      "components": [
+        { "component": "cangjie_ark_interop" }
+      ]
+    },
+    {
+      "subsystem": "arkui",
+      "components": [
+        { "component": "arkui_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "bundlemanager",
+      "components": [
+        { "component": "bundlemanager_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "communication",
+      "components": [
+        { "component": "communication_cangjie_wrapper" },
+        { "component": "connectivity_cangjie_wrapper" },
+        { "component": "netmanager_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "distributeddatamgr",
+      "components": [
+        { "component": "distributeddatamgr_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "filemanagement",
+      "components": [
+        { "component": "filemanagement_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "hiviewdfx",
+      "components": [
+        { "component": "hiviewdfx_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "notification",
+      "components": [
+        { "component": "notification_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "graphic",
+      "components": [
+        { "component": "graphic_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "window",
+      "components": [
+        { "component": "window_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "startup",
+      "components": [
+        { "component": "startup_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "security",
+      "components": [
+        { "component": "security_cangjie_wrapper"}
+      ]
+    },
+    {
+      "subsystem": "sensors",
+      "components": [
+        { "component": "sensors_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "time",
+      "components": [
+        { "component": "time_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "powermgr",
+      "components": [
+        { "component": "powermgr_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "multimedia",
+      "components": [
+        { "component": "multimedia_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "web",
+      "components": [ 
+        { "component": "arkweb_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "telephony",
+      "components": [
+        { "component": "telephony_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "global",
+      "components": [
+        { "component": "global_cangjie_wrapper" }
+      ]
+    },
+    {
+      "subsystem": "thirdparty",
+      "components": [ 
+        { "component": "cangjie_runtime" }
+      ]
+    }
+  ]
+}

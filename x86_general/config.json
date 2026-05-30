@@ -12,7 +12,7 @@
   "build_selinux": true,
   "build_seccomp": false,
   "device_stack_size": 8388608,
-  "inherit": [ "vendor/opc/x86_general/custom_conf/rich.json", "productdefine/common/inherit/chipset_common.json" ],
+  "inherit": [ "vendor/opc/x86_general/custom_conf/rich.json", "productdefine/common/inherit/chipset_common.json", "vendor/opc/common/cangjie.json" ],
   "subsystems": [
     {
       "subsystem": "security",
