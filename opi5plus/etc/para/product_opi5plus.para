@@ -17,3 +17,15 @@ const.product.name="Orangepi 5Plus"
 const.product.model="Orangepi 5Plus"
 const.product.manufacturer=Orangepi
 const.security.developermode.state=true
+
+hilog.private.on=true
+hilog.debug.on=true
+persist.sys.hilog.kmsg.on=true
+persist.sys.hilog.debug.on=true
+hilog.flowctrl.proc.on=true
+hilog.flowctrl.domain.on=true
+persist.sys.hilog.loggable.global=D
+hilog.buffersize.global=26214400
+
+update.serverip.search=192.168.1.111
+#const.product.software.version=OpenHarmony 6.1.0.33
