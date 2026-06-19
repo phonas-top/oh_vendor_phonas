@@ -36,6 +36,7 @@ fi
 
 declare -a PATCH_SPECS=(
   "build|patches/build/0001-m5pis-add-ubi-rootfs-support.patch"
+  "third_party/toybox|patches/third_party/toybox/0001-m5pis-use-lexists-for-toybox-links.patch"
   "foundation/multimedia/audio_lite|patches/foundation/multimedia/audio_lite/0001-m5pis-use-board-adapter-media-sdk.patch"
   "foundation/multimedia/camera_lite|patches/foundation/multimedia/camera_lite/0001-m5pis-use-board-adapter-media-sdk.patch"
   "foundation/multimedia/media_lite|patches/foundation/multimedia/media_lite/0001-m5pis-use-board-adapter-media-sdk.patch"

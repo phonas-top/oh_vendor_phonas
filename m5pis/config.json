@@ -64,7 +64,6 @@
         "subsystem": "communication",
         "components": [
           { "component": "dsoftbus", "features":[] },
-          { "component": "wifi", "features":[] },
           { "component": "dhcp", "features":[] },
           { "component": "ipc", "features":[] }
         ]
@@ -129,7 +128,7 @@
       {
         "subsystem": "applications",
         "components": [
-          { "component": "camera_sample_app", "features":[] },
+          { "component": "m5pis_camera_sample_app", "features":[] },
           { "component": "camera_screensaver_app", "features":[] }
         ]
       },

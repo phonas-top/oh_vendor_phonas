@@ -1,72 +1,60 @@
 diff --git a/lite/make_rootfs/rootfsimg_linux.sh b/lite/make_rootfs/rootfsimg_linux.sh
-index c05fbb6..def540d 100755
+index c05fbb6..9eeae3c 100755
 --- a/lite/make_rootfs/rootfsimg_linux.sh
 +++ b/lite/make_rootfs/rootfsimg_linux.sh
-@@ -23,6 +23,8 @@ WIN_JFFS2_TOOL=mkfs.jffs2.exe
- VFAT_TOOL=mkfs.vfat
- MCOPY_TOOL=mcopy
- EXT4_TOOL=mkfs.ext4
-+UBI_TOOL=mkfs.ubifs
-+UBINIZE_TOOL=ubinize
- INSTALL_E2FSPROGS_SH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs/install.sh
- INSTALL_E2FSPROGS_PATH=$(dirname $(readlink -f "$0"))/../../../third_party/e2fsprogs
- INSTALL_E2FSPROGS_GEN_PATH=$ROOTFS_DIR/../gen/third_party/e2fsprogs
-@@ -108,6 +110,58 @@ elif [ "${FSTYPE}" = "ext4" ]; then
-         ${INSTALL_E2FSPROGS_SH} ${INSTALL_E2FSPROGS_GEN_PATH} ${INSTALL_E2FSPROGS_PATH}
-         ${EXT4_SH} ${ROOTFS_DIR} ${ROOTFS_IMG} ${CONFIG_PATH}
-     fi
-+elif [ "${FSTYPE}" = "ubi" ]; then
-+    tool_check ${UBI_TOOL}
-+    tool_check ${UBINIZE_TOOL}
-+    UBI_VOL_NAME=$(basename "${ROOTFS_DIR}")
-+    UBI_MAX_LEB_CNT=720
-+    UBI_MIN_IO_SIZE=2048
-+    UBI_PEB_SIZE=131072
-+    UBI_SUB_PAGE_SIZE=${UBI_MIN_IO_SIZE}
-+    UBI_COMPRESS_TYPE=none
-+    if [ "${UBI_VOL_NAME}" = "rootfs" ]; then
-+        UBI_MAX_LEB_CNT=8456
-+        UBI_COMPRESS_TYPE=lzo
+@@ -49,7 +49,54 @@ fi
+ 
+ CONFIG_PATH=$(dirname $(readlink -f "$0"))/rootfs_linux.config
+ 
+-if [ "${FSTYPE}" = "jffs2" ]; then
++if [ "${FSTYPE}" = "ubifs" ]; then
++        if [ "${system}" != "Linux" ] ; then
++            echo "Unsupported fs type!" >&2
++        else
++            if [ "$3" = "rootfs_squashfs" ] ; then
++            # note: Here, two types of partitions are packaged: one is ubifs and the other is squahfs. For specific parameter calculations, please refer to the formulas below
++                mksquashfs ${ROOTFS_DIR} ${ROOTFS_IMG}.squashfs -noappend -comp zstd
++                mv ${ROOTFS_IMG}.squashfs ${ROOTFS_IMG}.squashfs.tmp
++                # default page size 2KB
++                UBI_PAGE_SIZE=2048
++                # default block size 128KB
++                UBI_BLOCK_SIZE=0x20000
++                UBIFS_MINIOSIZE=$UBI_PAGE_SIZE
++
++                UBINIZE_CFG="ubinize_squashfs.cfg"
++                echo "[ubi]" > $UBINIZE_CFG
++                echo "mode=ubi" >> $UBINIZE_CFG
++                echo "vol_id=0" >> $UBINIZE_CFG
++                echo "vol_type=dynamic" >> $UBINIZE_CFG
++                echo "vol_name=$3" >> $UBINIZE_CFG
++                echo "vol_alignment=1" >> $UBINIZE_CFG
++                echo "vol_flags=autoresize" >> $UBINIZE_CFG
++                echo "image=${ROOTFS_IMG}.squashfs.tmp" >> $UBINIZE_CFG
++                ubinize -o $ROOTFS_IMG -m $UBIFS_MINIOSIZE -p $UBI_BLOCK_SIZE -v $UBINIZE_CFG
++            else
++                # default page size 2KB
++                UBI_PAGE_SIZE=2048
++                # default block size 128KB
++                UBI_BLOCK_SIZE=0x20000
++                #UBIFS_LEBSIZE=$(( $UBI_BLOCK_SIZE - 2 * $UBI_PAGE_SIZE ))
++                UBIFS_MINIOSIZE=$UBI_PAGE_SIZE
++                #UBIFS_MAXLEBCNT=$(( $SIZE_KB * 1024 / $UBIFS_LEBSIZE ))
++            #mkfs.ubifs -x lzo -e $UBIFS_LEBSIZE -m $UBIFS_MINIOSIZE -c $UBIFS_MAXLEBCNT -d $SRC_DIR -F -v -o $TARGET
++                mkfs.ubifs -x lzo -e 126976 -m 2048 -c 977 -d ${ROOTFS_DIR} -F -v -o $ROOTFS_IMG.ubifs
++                mv $ROOTFS_IMG.ubifs $ROOTFS_IMG.ubifs.tmp
++                UBINIZE_CFG="ubinize_ubifs.cfg"
++                echo "[ubi]" > $UBINIZE_CFG
++                echo "mode=ubi" >> $UBINIZE_CFG
++                echo "vol_id=0" >> $UBINIZE_CFG
++                echo "vol_type=dynamic" >> $UBINIZE_CFG
++                echo "vol_name=$3" >> $UBINIZE_CFG
++                echo "vol_alignment=1" >> $UBINIZE_CFG
++                echo "vol_flags=autoresize" >> $UBINIZE_CFG
++                echo "image=${ROOTFS_IMG}.ubifs.tmp" >> $UBINIZE_CFG
++                ubinize -o $ROOTFS_IMG -m $UBIFS_MINIOSIZE -p $UBI_BLOCK_SIZE -v $UBINIZE_CFG
++            fi
 +    fi
-+    if [ $# -ge 3 ]; then
-+        UBI_MAX_LEB_CNT=$3
-+    fi
-+    if [ $# -ge 4 ]; then
-+        UBI_MIN_IO_SIZE=$4
-+    fi
-+    if [ $# -ge 5 ]; then
-+        UBI_PEB_SIZE=$5
-+    fi
-+    if [ $# -ge 6 ]; then
-+        UBI_SUB_PAGE_SIZE=$6
-+    fi
-+    if [ $# -ge 7 ]; then
-+        UBI_COMPRESS_TYPE=$7
-+    fi
-+    UBI_LEB_SIZE=$((UBI_PEB_SIZE - UBI_MIN_IO_SIZE * 2))
-+    UBIFS_IMG=${ROOTFS_DIR}_ubifs.img
-+    UBI_MKFS_ARGS=(-q -F -o "${UBIFS_IMG}" -d "${ROOTFS_DIR}" -m "${UBI_MIN_IO_SIZE}" -e "${UBI_LEB_SIZE}" -c "${UBI_MAX_LEB_CNT}")
-+    if [ "${UBI_COMPRESS_TYPE}" != "none" ]; then
-+        UBI_MKFS_ARGS+=(-x "${UBI_COMPRESS_TYPE}")
-+    fi
-+    ${UBI_TOOL} "${UBI_MKFS_ARGS[@]}"
-+    UBI_CFG=${ROOTFS_DIR}_ubinize.cfg
-+    cat > "${UBI_CFG}" <<EOF
-+[ubifs]
-+mode=ubi
-+vol_id=0
-+vol_type=dynamic
-+vol_name=${UBI_VOL_NAME}
-+vol_alignment=1
-+vol_flags=autoresize
-+image=${UBIFS_IMG}
-+EOF
-+    UBINIZE_ARGS=(-o "${ROOTFS_IMG}" -m "${UBI_MIN_IO_SIZE}" -p "${UBI_PEB_SIZE}" -v)
-+    if [ "${UBI_SUB_PAGE_SIZE}" -gt 0 ]; then
-+        UBINIZE_ARGS+=(-s "${UBI_SUB_PAGE_SIZE}")
-+    fi
-+    ${UBINIZE_TOOL} "${UBINIZE_ARGS[@]}" "${UBI_CFG}"
-+    rm -f "${UBI_CFG}" "${UBIFS_IMG}"
- else
-     echo "Unsupported fs type!" >&2
- fi
++elif [ "${FSTYPE}" = "jffs2" ]; then
+     if [ "${system}" != "Linux" ] ; then
+         tool_check ${WIN_JFFS2_TOOL}
+         ${WIN_JFFS2_TOOL} -q -o ${ROOTFS_IMG} -d ${ROOTFS_DIR} --pagesize=4096

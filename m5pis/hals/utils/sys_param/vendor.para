@@ -13,13 +13,13 @@
 
 const.build.characteristics=****
 
-const.product.manufacturer=****
+const.product.manufacturer="DIEMIT"
 
-const.product.brand=****
+const.product.brand="opc"
 
-const.product.name=****
+const.product.name="m5pis"
 
-const.build.product=****
+const.build.product="m5pis"
 
 const.product.model=****
 

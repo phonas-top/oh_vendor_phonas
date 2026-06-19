@@ -17,5 +17,6 @@ group("m5pis") {
     "init_configs",
     "init_configs:init_fstab",
     "init_configs:init_initd",
+    "init_configs:init_adb",
   ]
 }

@@ -1,5 +1,4 @@
 proc		/proc		proc	defaults,nodev,nosuid	0	0
 sysfs		/sys		sysfs	defaults,nodev,nosuid	0	0
-# m5pis NAND layout has no PARTLABEL storage/userdata block partitions.
-# userdata is a UBI volume on mtd6, mounted as ubifs after kernel attaches ubi1.
-ubi1:userdata	/userdata	ubifs	defaults,nosuid	0	0
+/dev/ubi1_0 /storage ubifs   defaults,nosuid 0 0
+/dev/ubi2_0 /userdata ubifs    defaults,nosuid 0 0

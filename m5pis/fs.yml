@@ -5,6 +5,9 @@
       source_dir: ${root_path}/out/preloader/${product_name}/system
       target_dir: system
     -
+      source_dir: ${out_path}/packages/phone/system
+      target_dir: system
+    -
       source_dir: bin
       target_dir: bin
       ignore_files:
@@ -24,6 +27,14 @@
       file_mode: 644
     -
       source_dir: usr/lib
+      target_dir: usr/lib
+      ignore_files:
+        - .a
+      is_strip: TRUE
+      dir_mode: 755
+      file_mode: 644
+    -
+      source_dir: media_lib
       target_dir: usr/lib
       ignore_files:
         - .a
@@ -74,6 +85,16 @@
       target_dir: ko
       dir_mode: 755
       file_mode: 755
+    -
+      source_dir: ${out_path}/obj/third_party/alsa-lib/confs/share
+      target_dir: system/etc/audio/alsa/share
+      dir_mode: 755
+      file_mode: 644
+    -
+      source_dir: ${out_path}/obj/third_party/alsa-lib/src/conf
+      target_dir: system/etc/audio/alsa/share
+      dir_mode: 755
+      file_mode: 644
 
   fs_filemode:
     -
@@ -99,7 +120,7 @@
       source: mksh
       link_name: ${fs_dir}/bin/shell
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubi
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubifs rootfs
 -
   fs_dir_name: userfs
   fs_dirs:
@@ -110,22 +131,22 @@
       source_dir: data
       target_dir: data
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubi
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubifs oem
 -
   fs_dir_name: userdata
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubi 1024
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubifs userdata
 -
   fs_attr:
     dmverity_enable:
       fs_dir_name: systemfs
       fs_make_cmd:
-      - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubi
+      - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubifs systemfs
 -
   fs_attr:
     dmverity_enable:
       fs_dir_name: systemhashfs
       fs_make_cmd:
       - ${root_path}/build/lite/make_rootfs/dmverity_linux.sh ${out_path} veritysetup
-      - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubi 6
+      - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ubifs systemhashfs 6
       - ${root_path}/build/lite/make_rootfs/dmverity_linux.sh ${out_path} addS82ohos
