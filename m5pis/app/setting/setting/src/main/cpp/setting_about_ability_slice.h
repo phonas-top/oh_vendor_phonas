@@ -60,8 +60,8 @@ private:
     constexpr static int SCROLL_ITEM_NUM = 9;
     const char *itemInfo_[SCROLL_ITEM_NUM][2];
     constexpr static int ITEM_X = 0;
-    constexpr static int ITEM_INFO_X = 465;
-    constexpr static int ITEM_INFO_Y = 36;
+    constexpr static int ITEM_INFO_X = SETTING_SCALE_W(465);
+    constexpr static int ITEM_INFO_Y = SETTING_SCALE_H(36);
 };
 } // namespace OHOS
 #endif

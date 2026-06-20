@@ -19,5 +19,5 @@
 #include "vibrator/linear_vibrator_config.hcs"
 
 root {
-    module = "hisilicon,hi35xx_chip";
+    module = "rockchip,rk3506_chip";
 }

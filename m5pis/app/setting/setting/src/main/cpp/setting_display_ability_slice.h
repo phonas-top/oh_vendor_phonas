@@ -79,17 +79,17 @@ private:
     RootView* rootView_;
     EventListener* buttonBackListener_;
     DisBtnOnStateChangeListener* changeListener_;
-    constexpr static int TOGGLE_X = 36;
-    constexpr static int TOGGLE_Y = 72;
+    constexpr static int TOGGLE_X = SETTING_SCALE_W(36);
+    constexpr static int TOGGLE_Y = SETTING_SCALE_H(72);
 
-    constexpr static int USE_WIFI_FONT_X = 54;
-    constexpr static int USE_WIFI_FONT_Y = 187;
+    constexpr static int USE_WIFI_FONT_X = SETTING_SCALE_W(54);
+    constexpr static int USE_WIFI_FONT_Y = SETTING_SCALE_H(187);
 
     constexpr static int ADD_WIFI_X = 0;
-    constexpr static int SCROLL_WIFI_X = 36;
-    constexpr static int SCROLL_WIFI_Y = 242;
-    constexpr static int SCROLL_WIFI_WIDTH = 960;
-    constexpr static int SCROLL_WIFI_HEIGHT = 238;
+    constexpr static int SCROLL_WIFI_X = SETTING_SCALE_W(36);
+    constexpr static int SCROLL_WIFI_Y = SETTING_SCALE_H(242);
+    constexpr static int SCROLL_WIFI_WIDTH = HORIZONTAL_RESOLUTION;
+    constexpr static int SCROLL_WIFI_HEIGHT = SETTING_SCALE_H(238);
 };
 } // namespace OHOS
 #endif

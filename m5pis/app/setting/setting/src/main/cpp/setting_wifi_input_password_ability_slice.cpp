@@ -171,7 +171,7 @@ void SettingWifiInputPasswordAbilitySlice::AddInputKeyBoardZero(void)
 {
     char buf[8] = {0};
     int myUseX = BUTTON_INTERVAL_X;
-    int myUseY = 198;
+    int myUseY = BUTTON_NUM * BUTTON_INTERVAL_Y;
     int inputNum = 0;
     UILabelButton* inputButton = new UILabelButton();
 
@@ -197,7 +197,7 @@ void SettingWifiInputPasswordAbilitySlice::SetScrollView(void)
     int inputNum;
     scrollView_ = new UIScrollView();
     scrollView_->SetPosition(SCROLL_WIFI_INPUT_X, SCROLL_WIFI_INPUT_Y, SCROLL_WIFI_INPUT_WIDTH,
-        SCROLL_WIFI_INPUT_WIDTH);
+        SCROLL_WIFI_INPUT_HEIGHT);
     scrollView_->SetStyle(STYLE_BACKGROUND_COLOR, DE_SCROLL_COLOR);
     scrollView_->SetXScrollBarVisible(false);
     scrollView_->SetYScrollBarVisible(false);

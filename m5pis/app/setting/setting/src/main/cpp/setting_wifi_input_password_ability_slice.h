@@ -60,44 +60,44 @@ private:
     UILabel* lablelInputText_;
     EventListener* buttonBackListener_;
 
-    constexpr static int CURSOR_POSITION_OFFSET = 16;
-    constexpr static int RECT_RADIUS = 6;
-    constexpr static int INPUT_X = 36;
-    constexpr static int INPUT_Y = 108;
-    constexpr static int INPUT_WIDTH = 888;
-    constexpr static int INPUT_HEIGHT = 54;
-    constexpr static int INPUT_RADIUS = 32;
-    constexpr static int INPUT_CURSOR_X = 20;
-    constexpr static int INPUT_CURSOR_Y = 10;
-    constexpr static int INPUT_CURSOR_WIDTH = 2;
-    constexpr static int INPUT_CURSOR_HEIGHT = 36;
-    constexpr static int INPUT_TEXT_X = 24;
-    constexpr static int INPUT_TEXT_Y = 11;
-    constexpr static int INPUT_TEXT_WIDTH = 480;
-    constexpr static int INPUT_TEXT_HEIGHT = 38;
-    constexpr static int INPUT_FONT_SIZE = 28;
-    constexpr static int INPUT_ENTER_X = 824;
-    constexpr static int INPUT_ENTER_Y = 6;
-    constexpr static int INPUT_ENTER_WIDTH = 58;
-    constexpr static int INPUT_ENTER_HEIGHT = 42;
-    constexpr static int INPUT_ENTER_RADIUS = 32;
+    constexpr static int CURSOR_POSITION_OFFSET = SETTING_SCALE_W(16);
+    constexpr static int RECT_RADIUS = SETTING_SCALE_H(6);
+    constexpr static int INPUT_X = SETTING_SCALE_W(36);
+    constexpr static int INPUT_Y = SETTING_SCALE_H(108);
+    constexpr static int INPUT_WIDTH = SETTING_SCALE_W(888);
+    constexpr static int INPUT_HEIGHT = SETTING_SCALE_H(54);
+    constexpr static int INPUT_RADIUS = SETTING_SCALE_H(32);
+    constexpr static int INPUT_CURSOR_X = SETTING_SCALE_W(20);
+    constexpr static int INPUT_CURSOR_Y = SETTING_SCALE_H(10);
+    constexpr static int INPUT_CURSOR_WIDTH = SETTING_SCALE_W(2);
+    constexpr static int INPUT_CURSOR_HEIGHT = SETTING_SCALE_H(36);
+    constexpr static int INPUT_TEXT_X = SETTING_SCALE_W(24);
+    constexpr static int INPUT_TEXT_Y = SETTING_SCALE_H(11);
+    constexpr static int INPUT_TEXT_WIDTH = SETTING_SCALE_W(480);
+    constexpr static int INPUT_TEXT_HEIGHT = SETTING_SCALE_H(38);
+    constexpr static int INPUT_FONT_SIZE = SETTING_SCALE_H(28);
+    constexpr static int INPUT_ENTER_X = SETTING_SCALE_W(824);
+    constexpr static int INPUT_ENTER_Y = SETTING_SCALE_H(6);
+    constexpr static int INPUT_ENTER_WIDTH = SETTING_SCALE_W(58);
+    constexpr static int INPUT_ENTER_HEIGHT = SETTING_SCALE_H(42);
+    constexpr static int INPUT_ENTER_RADIUS = SETTING_SCALE_H(32);
 
-    constexpr static int INPUT_IMAGE_X = 10;
-    constexpr static int INPUT_IMAGE_Y = 2;
-    constexpr static int INPUT_IMAGE_WIDTH = 38;
-    constexpr static int INPUT_IMAGE_HEIGHT = 38;
+    constexpr static int INPUT_IMAGE_X = SETTING_SCALE_W(10);
+    constexpr static int INPUT_IMAGE_Y = SETTING_SCALE_H(2);
+    constexpr static int INPUT_IMAGE_WIDTH = SETTING_SCALE_H(38);
+    constexpr static int INPUT_IMAGE_HEIGHT = SETTING_SCALE_H(38);
 
     constexpr static int BUTTON_NUM = 3;
 
-    constexpr static int BUTTON_INTERVAL_X = 172;
-    constexpr static int BUTTON_INTERVAL_Y = 66;
-    constexpr static int BUTTON_WIDTH = 160;
-    constexpr static int BUTTON_HEIGHT = 54;
+    constexpr static int BUTTON_INTERVAL_X = SETTING_SCALE_W(172);
+    constexpr static int BUTTON_INTERVAL_Y = SETTING_SCALE_H(66);
+    constexpr static int BUTTON_WIDTH = SETTING_SCALE_W(160);
+    constexpr static int BUTTON_HEIGHT = SETTING_SCALE_H(54);
 
-    constexpr static int SCROLL_WIFI_INPUT_X = 228;
-    constexpr static int SCROLL_WIFI_INPUT_Y = 198;
-    constexpr static int SCROLL_WIFI_INPUT_WIDTH = 530;
-    constexpr static int SCROLL_WIFI_INPUT_HEIGHT = 252;
+    constexpr static int SCROLL_WIFI_INPUT_X = SETTING_SCALE_W(228);
+    constexpr static int SCROLL_WIFI_INPUT_Y = SETTING_SCALE_H(198);
+    constexpr static int SCROLL_WIFI_INPUT_WIDTH = SETTING_SCALE_W(530);
+    constexpr static int SCROLL_WIFI_INPUT_HEIGHT = SETTING_SCALE_H(252);
 };
 
 } // namespace OHOS

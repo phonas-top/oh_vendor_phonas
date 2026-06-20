@@ -314,9 +314,9 @@
                     priority = 130;
                     preload = 0;
                     permission = 0660;
-                    moduleName = "HDF_TOUCH_GT911";
-                    serviceName = "hdf_touch_gt911_service";
-                    deviceMatchAttr = "a33_gt911_touch";
+                    moduleName = "HDF_TOUCH_FT6336";
+                    serviceName = "hdf_touch_ft6336_service";
+                    deviceMatchAttr = "m5pis_ft6336_touch";
                 }
             }
             device_hdf_hid :: device {

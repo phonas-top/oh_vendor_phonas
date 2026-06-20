@@ -7,8 +7,8 @@ root {
                     inputAttr {
                         /* 0:touch 1:key 2:keyboard 3:mouse 4:button 5:crown 6:encoder */
                         inputType = 0;
-                        solutionX = 480;
-                        solutionY = 854;
+                        solutionX = 320;
+                        solutionY = 240;
                         devName = "main_touch";
                     }
 
@@ -23,10 +23,10 @@ root {
                     }
 
                     pinConfig {
-                        rstGpio = 203;
-                        intGpio = 37;
-                        rstRegCfg = [0x112f0094, 0x400];
-                        intRegCfg = [0x112f0098, 0x400];
+                        rstGpio = 0;
+                        intGpio = 78;
+                        rstRegCfg = [0x0, 0x0];
+                        intRegCfg = [0x0, 0x0];
                     }
 
                     powerConfig {
@@ -52,16 +52,16 @@ root {
                 chipConfig {
                     template touchChip {
                         match_attr = "";
-                        chipName = "gt911";
-                        vendorName = "zsj";
-                        chipInfo = "AAAA11222";  // 4-ProjectName, 2-TP IC, 3-TP Module
+                        chipName = "ft6336";
+                        vendorName = "focaltech";
+                        chipInfo = "M5PIFT6336";
                         /* 0:i2c 1:spi*/
                         busType = 0;
-                        deviceAddr = 0x5D;
+                        deviceAddr = 0x38;
                         /* 0:None 1:Rising 2:Failing 4:High-level 8:Low-level */
-                        irqFlag = 2;
+                        irqFlag = 8;
                         maxSpeed = 400;
-                        chipVersion = 0; //parse Coord TypeA
+                        chipVersion = 0;
                         powerSequence {
                             /* [type, status, dir , delay]
                                 <type> 0:none 1:vcc-1.8v 2:vci-3.3v 3:reset 4:int
@@ -69,21 +69,15 @@ root {
                                 <dir> 0:input  1:output  2:no ops
                                 <delay> meanings delay xms, 20: delay 20ms
                              */
-                            powerOnSeq = [4, 0, 1, 0,
-                                         3, 0, 1, 10,
-                                         3, 1, 2, 60,
-                                         4, 2, 0, 0];
-                            suspendSeq = [3, 0, 2, 10];
-                            resumeSeq = [3, 1, 2, 10];
-                            powerOffSeq = [3, 0, 2, 10,
-                                           1, 0, 2, 20];
+                            powerOnSeq = [4, 2, 0, 0];
+                            suspendSeq = [4, 2, 0, 0];
+                            resumeSeq = [4, 2, 0, 0];
+                            powerOffSeq = [4, 2, 0, 0];
                         }
                     }
 
                     chip0 :: touchChip {
-                        match_attr = "a33_gt911_touch";
-                        chipInfo = "ZIDN45100";  // 4-ProjectName, 2-TP IC, 3-TP Module
-                        chipVersion = 0; //parse point by TypeA
+                        match_attr = "m5pis_ft6336_touch";
                     }
                 }
             }
