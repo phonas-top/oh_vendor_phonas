@@ -62,12 +62,12 @@ private:
     EventListener* buttonBackListener_;
     EventListener* buttonAppInfoListener_;
 
-    constexpr static int APP_IMAGE_X = SETTING_SCALE_W(12);
-    constexpr static int APP_IMAGE_Y = SETTING_SCALE_H(12);
-    constexpr static int APP_IMAGE_WIDTH = SETTING_SCALE_H(64);
-    constexpr static int APP_IMAGE_HEIGHT = SETTING_SCALE_H(64);
-    constexpr static int APP_NAME_X = SETTING_SCALE_W(94);
-    constexpr static int APP_NAME_Y = SETTING_SCALE_H(28);
+    constexpr static int APP_IMAGE_X = 8;
+    constexpr static int APP_IMAGE_Y = 7;
+    constexpr static int APP_IMAGE_WIDTH = 28;
+    constexpr static int APP_IMAGE_HEIGHT = 28;
+    constexpr static int APP_NAME_X = 48;
+    constexpr static int APP_NAME_Y = 8;
 };
 } // namespace OHOS
 #endif

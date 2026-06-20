@@ -116,8 +116,8 @@ void SettingWifiInputPasswordAbilitySlice::SetHead(void)
 
     UIImageView* imageView = new UIImageView();
     headView_->Add(imageView);
-    imageView->SetPosition(DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y, DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_BACK);
+    SetSettingImage(imageView, DE_IMAGE_BACK, DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y,
+        DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_HEAD_TEXT_X, DE_HEAD_TEXT_Y, DE_HEAD_TEXT_WIDTH, DE_HEAD_TEXT_HEIGHT);
@@ -159,8 +159,7 @@ void SettingWifiInputPasswordAbilitySlice::SetInput(void)
     inputView_->Add(enterView);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(INPUT_IMAGE_X, INPUT_IMAGE_Y, INPUT_IMAGE_WIDTH, INPUT_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_ENTER);
+    SetSettingImage(imageView, DE_IMAGE_ENTER, INPUT_IMAGE_X, INPUT_IMAGE_Y, INPUT_IMAGE_WIDTH, INPUT_IMAGE_HEIGHT);
     enterView->Add(imageView);
     imageView->SetTouchable(true);
     clickLeftListener_ = new TestBtnOnClickEnterChangeListener(this);

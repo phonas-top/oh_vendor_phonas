@@ -249,21 +249,6 @@
                     serviceName = "hdf_disp";
                 }
             }
-            device_hi35xx_disp :: device {
-                device0 :: deviceNode {
-                    policy = 0;
-                    priority = 120;
-                    moduleName = "HI351XX_DISP";
-                }
-            }
-            device_lcd :: device {
-                device0 :: deviceNode {
-                    policy = 0;
-                    priority = 100;
-                    preload = 0;
-                    moduleName = "LCD_ICN9700";
-                }
-            }
             device_pwm_bl :: device {
                 device0 :: deviceNode {
                     policy = 0;

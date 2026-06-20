@@ -118,8 +118,8 @@ void SettingWifiAbilitySlice::SetHead(void)
 
     UIImageView* imageView = new UIImageView();
     headView_->Add(imageView);
-    imageView->SetPosition(DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y, DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_BACK);
+    SetSettingImage(imageView, DE_IMAGE_BACK, DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y,
+        DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_HEAD_TEXT_X, DE_HEAD_TEXT_Y, DE_HEAD_TEXT_WIDTH, DE_HEAD_TEXT_HEIGHT);
@@ -148,7 +148,7 @@ void SettingWifiAbilitySlice::SetToggleButton(void)
     UIToggleButton* togglebutton = new UIToggleButton();
     changeListener_ = new TestBtnOnStateChangeListener(reinterpret_cast<UIView*>(scrollView_));
     togglebutton->SetOnClickListener(changeListener_);
-    togglebutton->SetPosition(DE_TOGGLE_BUTTON_X, DE_TOGGLE_BUTTON_Y);
+    togglebutton->SetPosition(DE_TOGGLE_BUTTON_X, DE_TOGGLE_BUTTON_Y, DE_TOGGLE_BUTTON_WIDTH, DE_TOGGLE_BUTTON_HEIGHT);
     togglebutton->SetState(true);
     scrollView_->SetVisible(true);
 
@@ -210,7 +210,7 @@ void SettingWifiAbilitySlice::SetScrollWifi(void)
 {
     scrollView_ = new UIScrollView();
     scrollView_->SetStyle(STYLE_BACKGROUND_COLOR, DE_SCROLL_COLOR);
-    scrollView_->SetPosition(DE_SCROLL_X, SCROLL_WIFI_Y, DE_SCROLL_WIDTH, SCROLL_WIFI_HEIGHT);
+    scrollView_->SetPosition(SCROLL_WIFI_X, SCROLL_WIFI_Y, SCROLL_WIFI_WIDTH, SCROLL_WIFI_HEIGHT);
     scrollView_->SetXScrollBarVisible(false);
     scrollView_->SetYScrollBarVisible(true);
     rootView_->Add(scrollView_);

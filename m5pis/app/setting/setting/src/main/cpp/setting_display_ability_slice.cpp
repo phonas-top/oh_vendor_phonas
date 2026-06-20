@@ -71,8 +71,8 @@ void SettingDisplayAbilitySlice::SetHead(void)
 
     UIImageView* imageView = new UIImageView();
     headView_->Add(imageView);
-    imageView->SetPosition(DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y, DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_BACK);
+    SetSettingImage(imageView, DE_IMAGE_BACK, DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y,
+        DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_HEAD_TEXT_X, DE_HEAD_TEXT_Y, DE_HEAD_TEXT_WIDTH, DE_HEAD_TEXT_HEIGHT);
@@ -103,7 +103,7 @@ void SettingDisplayAbilitySlice::SetToggleButton(void)
     togglebutton->SetState(true);
     changeListener_ = new DisBtnOnStateChangeListener(togglebutton);
     togglebutton->SetOnClickListener(changeListener_);
-    togglebutton->SetPosition(DE_TOGGLE_BUTTON_X, DE_TOGGLE_BUTTON_Y);
+    togglebutton->SetPosition(DE_TOGGLE_BUTTON_X, DE_TOGGLE_BUTTON_Y, DE_TOGGLE_BUTTON_WIDTH, DE_TOGGLE_BUTTON_HEIGHT);
     toggleButtonView_->Add(togglebutton);
 }
 

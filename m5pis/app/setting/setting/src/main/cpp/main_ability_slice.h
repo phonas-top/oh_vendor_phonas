@@ -79,25 +79,25 @@ private:
 
     constexpr static int WIFI_BUTTON_X = 0;
     constexpr static int WIFI_BUTTON_Y = 0;
-    constexpr static int WIFI_BUTTON_TEXT_WIFI_Y = SETTING_SCALE_H(13);
-    constexpr static int WIFI_BUTTON_TEXT_SSID_X = SETTING_SCALE_W(18);
-    constexpr static int WIFI_BUTTON_TEXT_SSID_Y = SETTING_SCALE_H(45);
+    constexpr static int WIFI_BUTTON_TEXT_WIFI_Y = 4;
+    constexpr static int WIFI_BUTTON_TEXT_SSID_X = 10;
+    constexpr static int WIFI_BUTTON_TEXT_SSID_Y = 24;
 
     constexpr static int APP_BUTTON_X = 0;
-    constexpr static int APP_BUTTON_Y = SETTING_SCALE_H(95);
+    constexpr static int APP_BUTTON_Y = DE_ITEM_INTERVAL;
 
     constexpr static int DISPALY_BUTTON_X = 0;
-    constexpr static int DISPALY_BUTTON_Y = SETTING_SCALE_H(190);
+    constexpr static int DISPALY_BUTTON_Y = DE_ITEM_INTERVAL * 2;
 
     constexpr static int ABOUT_BUTTON_X = 0;
-    constexpr static int ABOUT_BUTTON_Y = SETTING_SCALE_H(285);
-    constexpr static int ABOUT_BUTTON_HEIGHT = SETTING_SCALE_H(113);
-    constexpr static int ABOUT_BUTTON_TEXT_ABOUT_Y = SETTING_SCALE_H(5);
-    constexpr static int ABOUT_BUTTON_TEXT_SYSTEM_X = SETTING_SCALE_W(18);
-    constexpr static int ABOUT_BUTTON_TEXT_SYSTEM_Y = SETTING_SCALE_H(39);
-    constexpr static int ABOUT_BUTTON_TEXT_DEVICE_X = SETTING_SCALE_W(18);
-    constexpr static int ABOUT_BUTTON_TEXT_DEVICE_Y = SETTING_SCALE_H(72);
-    constexpr static int ABOUT_BUTTON_IMAGE_Y = SETTING_SCALE_H(34);
+    constexpr static int ABOUT_BUTTON_Y = DE_ITEM_INTERVAL * 3;
+    constexpr static int ABOUT_BUTTON_HEIGHT = 64;
+    constexpr static int ABOUT_BUTTON_TEXT_ABOUT_Y = 3;
+    constexpr static int ABOUT_BUTTON_TEXT_SYSTEM_X = 10;
+    constexpr static int ABOUT_BUTTON_TEXT_SYSTEM_Y = 25;
+    constexpr static int ABOUT_BUTTON_TEXT_DEVICE_X = 10;
+    constexpr static int ABOUT_BUTTON_TEXT_DEVICE_Y = 43;
+    constexpr static int ABOUT_BUTTON_IMAGE_Y = 27;
 };
 }
 

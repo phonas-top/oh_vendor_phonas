@@ -16,6 +16,18 @@
 #include "setting_utils.h"
 
 namespace OHOS {
+void SetSettingImage(UIImageView *imageView, const char *src, int16_t x, int16_t y, int16_t width, int16_t height)
+{
+    if (imageView == nullptr || src == nullptr) {
+        return;
+    }
+
+    imageView->SetAutoEnable(false);
+    imageView->SetResizeMode(UIImageView::ImageResizeMode::CONTAIN);
+    imageView->SetPosition(x, y, width, height);
+    imageView->SetSrc(src);
+}
+
 void DeleteChildren(UIView *view)
 {
     if (view == nullptr) {

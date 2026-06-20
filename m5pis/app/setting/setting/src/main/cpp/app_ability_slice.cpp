@@ -89,8 +89,8 @@ void AppAbilitySlice::SetHead()
 
     UIImageView* imageView = new UIImageView();
     headView_->Add(imageView);
-    imageView->SetPosition(DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y, DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_BACK);
+    SetSettingImage(imageView, DE_IMAGE_BACK, DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y,
+        DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_HEAD_TEXT_X, DE_HEAD_TEXT_Y, DE_HEAD_TEXT_WIDTH, DE_HEAD_TEXT_HEIGHT);
@@ -122,9 +122,8 @@ void AppAbilitySlice::SetAnAppInfo(const int count, BundleInfo& pBundleInfo)
     scrollView_->Add(itemView);
 
     UIImageView* imageIdView = new UIImageView();
-    imageIdView->SetPosition(APP_IMAGE_X, APP_IMAGE_Y, APP_IMAGE_WIDTH, APP_IMAGE_HEIGHT);
     imageIdView->SetStyle(STYLE_BACKGROUND_OPA, DE_OPACITY_ALL);
-    imageIdView->SetSrc(DE_IMAGE_APP);
+    SetSettingImage(imageIdView, DE_IMAGE_APP, APP_IMAGE_X, APP_IMAGE_Y, APP_IMAGE_WIDTH, APP_IMAGE_HEIGHT);
     itemView->Add(imageIdView);
 
     int bundleNameOffset = 11;
@@ -136,8 +135,8 @@ void AppAbilitySlice::SetAnAppInfo(const int count, BundleInfo& pBundleInfo)
     itemView->Add(name);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y, DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_FORWORD);
+    SetSettingImage(imageView, DE_IMAGE_FORWORD, DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y,
+        DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
     itemView->Add(imageView);
 }
 

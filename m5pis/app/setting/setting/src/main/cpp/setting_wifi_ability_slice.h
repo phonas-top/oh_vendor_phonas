@@ -92,17 +92,17 @@ private:
     EventListener* buttonInputListener_;
     int wpaCount_;
 
-    constexpr static int TOGGLE_X = SETTING_SCALE_W(36);
-    constexpr static int TOGGLE_Y = SETTING_SCALE_H(72);
+    constexpr static int TOGGLE_X = DE_SCROLL_X;
+    constexpr static int TOGGLE_Y = 40;
 
-    constexpr static int USE_WIFI_FONT_X = SETTING_SCALE_W(54);
-    constexpr static int USE_WIFI_FONT_Y = SETTING_SCALE_H(187);
+    constexpr static int USE_WIFI_FONT_X = 12;
+    constexpr static int USE_WIFI_FONT_Y = 88;
 
     constexpr static int ADD_WIFI_X = 0;
-    constexpr static int SCROLL_WIFI_X = SETTING_SCALE_W(36);
-    constexpr static int SCROLL_WIFI_Y = SETTING_SCALE_H(242);
-    constexpr static int SCROLL_WIFI_WIDTH = HORIZONTAL_RESOLUTION;
-    constexpr static int SCROLL_WIFI_HEIGHT = SETTING_SCALE_H(238);
+    constexpr static int SCROLL_WIFI_X = DE_SCROLL_X;
+    constexpr static int SCROLL_WIFI_Y = 112;
+    constexpr static int SCROLL_WIFI_WIDTH = DE_SCROLL_WIDTH;
+    constexpr static int SCROLL_WIFI_HEIGHT = 128;
 };
 } // namespace OHOS
 #endif

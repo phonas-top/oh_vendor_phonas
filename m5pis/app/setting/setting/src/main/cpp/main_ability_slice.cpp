@@ -145,8 +145,8 @@ void MainAbilitySlice::SetHead(void)
 
     UIImageView* imageView = new UIImageView();
     headView_->Add(imageView);
-    imageView->SetPosition(DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y, DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_BACK);
+    SetSettingImage(imageView, DE_IMAGE_BACK, DE_HEAD_IMAGE_X, DE_HEAD_IMAGE_Y,
+        DE_HEAD_IMAGE_WIDTH, DE_HEAD_IMAGE_HEIGHT);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_HEAD_TEXT_X, DE_HEAD_TEXT_Y, DE_HEAD_TEXT_WIDTH, DE_HEAD_TEXT_HEIGHT);
@@ -190,8 +190,8 @@ void MainAbilitySlice::SetWifiButtonView(void)
     buttonView->Add(lablelFontSsid_);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y, DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_FORWORD);
+    SetSettingImage(imageView, DE_IMAGE_FORWORD, DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y,
+        DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
     buttonView->Add(imageView);
 }
 
@@ -214,8 +214,8 @@ void MainAbilitySlice::SetAppButtonView(void)
     buttonView->Add(lablelFont);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y, DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_FORWORD);
+    SetSettingImage(imageView, DE_IMAGE_FORWORD, DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y,
+        DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
     buttonView->Add(imageView);
 }
 
@@ -227,6 +227,7 @@ void MainAbilitySlice::SetDisplayButtonView(void)
     buttonView->SetStyle(STYLE_BACKGROUND_COLOR, DE_BUTTON_BACKGROUND_COLOR);
     buttonView->SetTouchable(true);
     buttonView->SetOnClickListener(buttonDisplayListener_);
+    scrollView_->Add(buttonView);
 
     UILabel* lablelFont = new UILabel();
     lablelFont->SetPosition(DE_TITLE_TEXT_X, DE_TITLE_TEXT_Y, DE_TITLE_TEXT_WIDTH, DE_TITLE_TEXT_HEIGHT);
@@ -237,8 +238,8 @@ void MainAbilitySlice::SetDisplayButtonView(void)
     buttonView->Add(lablelFont);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y, DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_FORWORD);
+    SetSettingImage(imageView, DE_IMAGE_FORWORD, DE_FORWARD_IMG_X, DE_FORWARD_IMG_Y,
+        DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
     buttonView->Add(imageView);
 }
 
@@ -294,8 +295,8 @@ void MainAbilitySlice::SetAboutButtonView(void)
     setAboutTest(buttonView, ABOUT_BUTTON_TEXT_DEVICE_X, ABOUT_BUTTON_TEXT_DEVICE_Y, buff);
 
     UIImageView* imageView = new UIImageView();
-    imageView->SetPosition(DE_FORWARD_IMG_X, ABOUT_BUTTON_IMAGE_Y, DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
-    imageView->SetSrc(DE_IMAGE_FORWORD);
+    SetSettingImage(imageView, DE_IMAGE_FORWORD, DE_FORWARD_IMG_X, ABOUT_BUTTON_IMAGE_Y,
+        DE_FORWARD_IMG_WIDTH, DE_FORWARD_IMG_HEIGHT);
     buttonView->Add(imageView);
 }
 
