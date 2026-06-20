@@ -1,0 +1,201 @@
+diff --git a/framework/model/input/driver/hdf_touch.c b/framework/model/input/driver/hdf_touch.c
+index dedb726..4584fda 100644
+--- a/framework/model/input/driver/hdf_touch.c
++++ b/framework/model/input/driver/hdf_touch.c
+@@ -37,6 +37,14 @@
+ #define GTP_REG_CMD_1 0x8041
+ unsigned long g_timeout;
+ static int32_t ChipCheckResetRetry(ChipDevice *chipDev);
++
++static bool IsGtTouchChip(const ChipDevice *chipDev)
++{
++    if (chipDev == NULL || chipDev->chipName == NULL) {
++        return false;
++    }
++    return strncmp(chipDev->chipName, "gt", 2) == 0;
++}
+ #endif
+ 
+ static TouchDriver *g_touchDriverList[MAX_TOUCH_DEVICE];
+@@ -294,9 +302,11 @@ static int32_t SetTiming(ChipDevice *chipDev, bool enable)
+     CHECK_RETURN_VALUE(ret);
+ 
+ #if defined(CONFIG_ARCH_ROCKCHIP)
+-    ret = SetResetStatus(driver);
+-    if (ret != HDF_SUCCESS) {
+-        HDF_LOGE("%s: SetResetStatus failed", __func__);
++    if (IsGtTouchChip(chipDev)) {
++        ret = SetResetStatus(driver);
++        if (ret != HDF_SUCCESS) {
++            HDF_LOGE("%s: SetResetStatus failed", __func__);
++        }
+     }
+ #endif
+     return HDF_SUCCESS;
+@@ -577,10 +587,14 @@ static int32_t ChipDriverInit(ChipDevice *chipDev)
+     int32_t ret;
+ #if defined(CONFIG_ARCH_ROCKCHIP)
+ #if GTP_ESD_PROTECT
+-    g_touchDriver = chipDev->driver;
++    if (IsGtTouchChip(chipDev)) {
++        g_touchDriver = chipDev->driver;
++    }
+ #endif
+-    ret = Gt1xRequestIo(chipDev);
+-    CHECK_RETURN_VALUE(ret);
++    if (IsGtTouchChip(chipDev)) {
++        ret = Gt1xRequestIo(chipDev);
++        CHECK_RETURN_VALUE(ret);
++    }
+ #endif
+     ret = SetTiming(chipDev, false);
+     CHECK_RETURN_VALUE(ret);
+@@ -601,12 +615,14 @@ static int32_t ChipDriverInit(ChipDevice *chipDev)
+     CHECK_RETURN_VALUE(ret);
+ 	
+ #if GTP_ESD_PROTECT
+-    gt1x_workqueue = create_singlethread_workqueue("gt1x_workthread");
+-    if (gt1x_workqueue == NULL) {
+-        HDF_LOGE("Create workqueue failed!");
++    if (IsGtTouchChip(chipDev)) {
++        gt1x_workqueue = create_singlethread_workqueue("gt1x_workthread");
++        if (gt1x_workqueue == NULL) {
++            HDF_LOGE("Create workqueue failed!");
++        }
++        Gt1xInitEsdProtect();
++        Gt1xEsdSwitch(1);
+     }
+-    Gt1xInitEsdProtect();
+-    Gt1xEsdSwitch(1);
+ #endif
+ 
+     HDF_LOGI("%s: chipDetect succ, ret = %d ", __func__, ret);
+@@ -721,7 +737,9 @@ int32_t RegisterTouchChipDevice(ChipDevice *chipDev)
+         goto EXIT1;
+     }
+     chipDev->driver->inputDev = inputDev;
+-    chipDev->ops->SetAbility(chipDev);
++    if (chipDev->ops->SetAbility != NULL) {
++        chipDev->ops->SetAbility(chipDev);
++    }
+     return HDF_SUCCESS;
+ 
+ EXIT1:
+@@ -1067,8 +1085,10 @@ static int HdfTouchDriverDozeResume(struct HdfDeviceObject *device)
+         return HDF_ERR_INVALID_PARAM;
+     }
+     HDF_LOGI("%s:called", __func__);
++    TouchDriver *touchDriver = (TouchDriver *)device->priv;
++    ChipDevice *chipDev = (touchDriver == NULL) ? NULL : touchDriver->device;
+ #if GTP_ESD_PROTECT
+-    if (gt1x_workqueue) {
++    if (IsGtTouchChip(chipDev) && gt1x_workqueue) {
+         Gt1xEsdSwitch(1);
+     }
+ #endif
+@@ -1078,8 +1098,11 @@ static int HdfTouchDriverDozeResume(struct HdfDeviceObject *device)
+         isFirstResume = 0;
+         return HDF_SUCCESS;
+     }
+-    TouchDriver *touchDriver = (TouchDriver *)device->priv;
+-    ChipReset(touchDriver->device);
++    if (chipDev == NULL) {
++        HDF_LOGE("%s: invalid parameter.", __func__);
++        return HDF_ERR_INVALID_PARAM;
++    }
++    ChipReset(chipDev);
+ 
+     return HDF_SUCCESS;
+ }
+@@ -1091,20 +1114,25 @@ static int HdfTouchDriverDozeSuspend(struct HdfDeviceObject *device)
+         return HDF_ERR_INVALID_PARAM;
+     }
+     HDF_LOGI("%s:called", __func__);
++    TouchDriver *touchDriver = (TouchDriver *)device->priv;
++    if (touchDriver == NULL || touchDriver->device == NULL || touchDriver->device->boardCfg == NULL) {
++        HDF_LOGE("%s: invalid parameter.", __func__);
++        return HDF_ERR_INVALID_PARAM;
++    }
+ #if GTP_ESD_PROTECT
+-    if (gt1x_workqueue) {
++    if (IsGtTouchChip(touchDriver->device) && gt1x_workqueue) {
+         Gt1xDeinitEsdProtect();
+     }
+ #endif
+     SuspendFlag = 1;
++    if (!IsGtTouchChip(touchDriver->device)) {
++        ChipReset(touchDriver->device);
++        return HDF_SUCCESS;
++    }
++
+     int32_t ret = -1;
+     uint8_t writeBuf[3]; // 3: buffer size
+     uint16_t intGpioNum;
+-    TouchDriver *touchDriver = (TouchDriver *)device->priv;
+-    if (touchDriver == NULL || touchDriver->device == NULL || touchDriver->device->boardCfg == NULL) {
+-        HDF_LOGE("%s: invalid parameter.", __func__);
+-        return HDF_ERR_INVALID_PARAM;
+-    }
+     intGpioNum = touchDriver->device->boardCfg->pins.intGpio;
+ 
+     GpioSetDir(intGpioNum, 1);
+diff --git a/framework/model/input/driver/touchscreen/touch_ft6336.c b/framework/model/input/driver/touchscreen/touch_ft6336.c
+index bfe8b6a..500ee44 100644
+--- a/framework/model/input/driver/touchscreen/touch_ft6336.c
++++ b/framework/model/input/driver/touchscreen/touch_ft6336.c
+@@ -116,12 +116,37 @@ static int32_t ChipDataHandle(ChipDevice *device)
+     return HDF_SUCCESS;
+ }
+ 
++static void SetAbility(ChipDevice *device)
++{
++    device->driver->inputDev->abilitySet.devProp[0] = SET_BIT(INPUT_PROP_DIRECT);
++    device->driver->inputDev->abilitySet.eventType[0] = SET_BIT(EV_SYN) |
++        SET_BIT(EV_KEY) | SET_BIT(EV_ABS);
++    device->driver->inputDev->abilitySet.absCode[0] = SET_BIT(ABS_X) | SET_BIT(ABS_Y);
++    device->driver->inputDev->abilitySet.absCode[1] = SET_BIT(ABS_MT_POSITION_X) |
++        SET_BIT(ABS_MT_POSITION_Y) | SET_BIT(ABS_MT_TRACKING_ID);
++    device->driver->inputDev->abilitySet.keyCode[KEY_CODE_4TH] = SET_BIT(KEY_UP) | SET_BIT(KEY_DOWN);
++    device->driver->inputDev->attrSet.axisInfo[ABS_X].min = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_X].max = device->boardCfg->attr.resolutionX - 1;
++    device->driver->inputDev->attrSet.axisInfo[ABS_X].range = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_Y].min = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_Y].max = device->boardCfg->attr.resolutionY - 1;
++    device->driver->inputDev->attrSet.axisInfo[ABS_Y].range = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_X].min = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_X].max = device->boardCfg->attr.resolutionX - 1;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_X].range = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_Y].min = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_Y].max = device->boardCfg->attr.resolutionY - 1;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_POSITION_Y].range = 0;
++    device->driver->inputDev->attrSet.axisInfo[ABS_MT_TRACKING_ID].max = MAX_SUPPORT_POINT;
++}
++
+ static struct TouchChipOps g_ft6336ChipOps = {
+     .Init = ChipInit,
+     .Detect = ChipDetect,
+     .Resume = ChipResume,
+     .Suspend = ChipSuspend,
+     .DataHandle = ChipDataHandle,
++    .SetAbility = SetAbility,
+ };
+ 
+ static void FreeChipConfig(TouchChipCfg *config)
+@@ -216,4 +241,4 @@ struct HdfDriverEntry g_touchFocalChipEntry = {
+     .Init = HdfFocalChipInit,
+ };
+ 
+-HDF_INIT(g_touchFocalChipEntry);
+\ No newline at end of file
++HDF_INIT(g_touchFocalChipEntry);
+diff --git a/framework/model/input/driver/touchscreen/touch_ft6336.h b/framework/model/input/driver/touchscreen/touch_ft6336.h
+index 11f3554..1fe8009 100644
+--- a/framework/model/input/driver/touchscreen/touch_ft6336.h
++++ b/framework/model/input/driver/touchscreen/touch_ft6336.h
+@@ -38,5 +38,6 @@
+ #define FT_Y_H_POS        5
+ #define FT_FINGER_POS     5
+ #define FT_Y_L_POS        6
++#define KEY_CODE_4TH      3
+ 
+ #endif
