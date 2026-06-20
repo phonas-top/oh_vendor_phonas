@@ -25,13 +25,13 @@ const.product.model=****
 
 const.software.model=****
 
-const.product.hardwareversion=****
+const.product.hardwareversion=v1.1
 
 const.product.hardwareprofile="aout:true,display:true"
 
 const.ohos.serial=1234567890
 
-const.product.bootloader.version=bootloader
+const.product.bootloader.version=uboot
 
 const.product.cpu.abilist=****
 

@@ -285,7 +285,7 @@ void MainAbilitySlice::SetAboutButtonView(void)
         printf("[ERROR]memset_s failed, err = %d\n", err);
         return;
     }
-    const char* gPT = GetDeviceType();
+    const char* gPT = GetMarketName();
     err = sprintf_s(buff, sizeof(buff), "设备名称: %s", gPT);
     if (err < 0) {
         printf("[ERROR]sprintf_s failed, err = %d\n", err);

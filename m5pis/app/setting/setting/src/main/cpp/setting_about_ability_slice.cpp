@@ -53,7 +53,7 @@ void SettingAboutAbilitySlice::SetButtonListener()
 void SettingAboutAbilitySlice::SetItemInfo()
 {
     itemInfo_[0][0] = (char*) "设备名称"; // 0
-    itemInfo_[0][1] = GetDeviceType(); // 0
+    itemInfo_[0][1] = GetMarketName(); // 0
     itemInfo_[1][0] = (char*) "厂家信息"; // 1
     itemInfo_[1][1] = GetManufacture(); // 1
     itemInfo_[2][0] = (char*) "品牌信息"; // 2
