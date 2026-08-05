@@ -25,15 +25,17 @@
 | x86_general | 5.1.0R | OK | OK | OK  |  OK  |    | OK  | OK  |   |   |   |
 | x86_general | 6.0R | OK | OK | OK  |  OK  |    | OK  | OK  |   |   |   |
 | 香橙派5Plus | 6.0R | OK | OK | OK  |  OK  |    | OK  | -  |   |   |  OK |
+| x86_general | 6.1R | OK | OK | OK  |  OK  |    | OK  | OK  |   |   |   |
+| 香橙派5Plus | 6.1R/6.1LTS | OK | OK | OK  |  OK  |    | OK  | -  |   |   |  OK |
+| m5pis | 6.1LTS(Small) | OK | OK | -  |    |    |   |   |   |   |   |
 
 *P代表当前部分可用，还需要完善
 x86_general 主要在GPD Win4上测试，6.0R开始x86支持qemu运行
 
 gitee仓库容量告急，vendor，board，soc三个仓转移到gitcode下
 https://gitcode.com/ohos-porting-communities
-OpenHarmony6.0版本后通过manifest管理代码，
-有fork需求的仓会放在gitee的组织仓下，没有fork需求的会放到gitcode，
-减轻gitee仓库容量压力。
+OpenHarmony6.0版本后通过manifest管理代码
+
 
 代码仓库
 https://gitcode.com/ohos-porting-communities/vendor_opc.git
