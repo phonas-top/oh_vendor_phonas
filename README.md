@@ -54,7 +54,7 @@ export PROJ_ROOT=$WORK_SPACE/60b1
 mkdir $WORK_SPACE
 mkdir $PROJ_ROOT
 cd $PROJ_ROOT
-repo init -u https://gitee.com/ohos-porting-communities/manifest.git -b OpenHarmony-6.0-Release --no-repo-verify
+repo init -u https://gitcode.com/ohos-porting-communities/manifest.git -b OpenHarmony-6.1-LTS --no-repo-verify
 repo sync -c
 repo forall -c 'git lfs pull'
 ```
