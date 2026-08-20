@@ -1,0 +1,29 @@
+{
+  "name": "@ohos/product_o6n",
+  "version": "3.1",
+  "license": "Apache License 2.0",
+  "private": false,
+  "scripts": {},
+  "dirs": [""],
+  "component": {
+    "name": "product_o6n",
+    "subsystem": "product_o6n",
+    "syscap": [],
+    "features": [],
+    "deps": {
+      "components": [],
+      "third_party": []
+    },
+    "build": {
+      "sub_component": [
+        "//vendor/opc/o6n/preinstall-config:preinstall-config",
+        "//vendor/opc/o6n/resourceschedule:resourceschedule",
+        "//vendor/opc/o6n/etc:product_etc_conf",
+        "//vendor/opc/o6n/hals/audio:hdf_audio_config",
+        "//vendor/opc/o6n/hals/codec:hdf_codec_config",
+        "//vendor/opc/o6n/hdf_config/uhdf:hdf_config",
+        "//vendor/opc/o6n/custom_conf:custom_config"
+      ]
+    }
+  }
+}
