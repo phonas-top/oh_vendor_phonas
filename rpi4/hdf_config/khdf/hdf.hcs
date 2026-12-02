@@ -1,4 +1,0 @@
-
-root {
-    module = "broadcom,bcm2711_chip";
-}

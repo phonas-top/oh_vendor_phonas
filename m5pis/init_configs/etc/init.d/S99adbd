@@ -1,6 +1,0 @@
-#! /bin/sh
-
-
-echo "adbd_start"
-
-/bin/adbd-init.sh

@@ -1,4 +1,0 @@
-proc		/proc		proc	defaults,nodev,nosuid	0	0
-sysfs		/sys		sysfs	defaults,nodev,nosuid	0	0
-/dev/ubi1_0 /storage ubifs   defaults,nosuid 0 0
-/dev/ubi2_0 /userdata ubifs    defaults,nosuid 0 0
