@@ -7,7 +7,7 @@ index 6099676..3d943d5 100644
    defines = []
  } else if (target_cpu == "x86_64") {
 -  web_source = "prebuilts/arm64/ArkWebCore.hap"
-+  web_source = "//vendor/opc/common/hap/ArkWebCore-x86_64.hap"
++  web_source = "//vendor/phonas/common/hap/ArkWebCore-x86_64.hap"
    defines = [ "webview_x86_64" ]
  }
  

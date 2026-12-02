@@ -15,19 +15,19 @@ index 01f1d86..d3f06fe 100644
 +    {
 +        "name": "libdrm:libdrm_radeon",
 +        "so_file_name": "libdrm_radeon.so",
-+        "path": "//device/soc/opc/x86_general/hardware/gpu/third_party/libdrm:ibdrm_radeon.so",
++        "path": "//device/soc/phonas/x86_general/hardware/gpu/third_party/libdrm:ibdrm_radeon.so",
 +        "headers": []
 +    },
 +    {
 +        "name": "libdrm:libdrm_amdgpu",
 +        "so_file_name": "libdrm_amdgpu.so",
-+        "path": "//device/soc/opc/x86_general/hardware/gpu/third_party/libdrm:libdrm_amdgpu.so",
++        "path": "//device/soc/phonas/x86_general/hardware/gpu/third_party/libdrm:libdrm_amdgpu.so",
 +        "headers": []
 +    },
 +    {
 +        "name": "libelf:libelf",
 +        "so_file_name": "libelf.so",
-+        "path": "//device/soc/opc/x86_general/hardware/gpu/third_party/elfutils:libelf.so",
++        "path": "//device/soc/phonas/x86_general/hardware/gpu/third_party/elfutils:libelf.so",
 +        "headers": []
 +    },
      {

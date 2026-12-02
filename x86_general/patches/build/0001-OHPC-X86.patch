@@ -55,8 +55,8 @@ index 8cbaee1e..b0693d49 100644
      "path": "toolchain/llvm-project",
      "name": "llvmproject"
 +  },
-+  "opc_soc_products": {
-+    "path": "device/soc/opc",
-+    "name": "opc_soc_products"
++  "phonas_soc_products": {
++    "path": "device/soc/phonas",
++    "name": "phonas_soc_products"
    }
  }

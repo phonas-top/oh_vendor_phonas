@@ -5,7 +5,7 @@
     "license": "Apache License 2.0",
     "publishAs": "code-segment",
     "segment": {
-        "destPath": "vendor/opc/x86_general/default_app_config"
+        "destPath": "vendor/phonas/x86_general/default_app_config"
     },
     "dirs": {},
     "scripts": {},
@@ -33,7 +33,7 @@
         "build": {
             "sub_component": [
                 "//foundation/communication/netmanager_ext/frameworks/vpn_dialog/dialog_ui/vpn_dialog:dialog_hap",
-                "//vendor/opc/common:common_app_group"
+                "//vendor/phonas/common:common_app_group"
             ],
             "inner_kits": [],
             "test": []

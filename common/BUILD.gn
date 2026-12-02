@@ -21,79 +21,79 @@ if (!defined(is_use_phone_ui)) {
 }
 
 ohos_prebuilt_etc("launcher_pad") {
-  source = "//vendor/opc/common/hap/Launcher.hap"
+  source = "//vendor/phonas/common/hap/Launcher.hap"
   module_install_dir = "app/com.ohos.launcher"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("launcher_settings_pad") {
-  source = "//vendor/opc/common/hap/Launcher_Settings.hap"
+  source = "//vendor/phonas/common/hap/Launcher_Settings.hap"
   module_install_dir = "app/com.ohos.launcher"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI_pad") {
-  source = "//vendor/opc/common/hap/SystemUI.hap"
+  source = "//vendor/phonas/common/hap/SystemUI.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-ControlPanel_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-ControlPanel.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-ControlPanel.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-NavigationBar_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-NavigationBar.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-NavigationBar.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-NotificationManagement_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-NotificationManagement.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-NotificationManagement.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-NotificationPanel_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-NotificationPanel.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-NotificationPanel.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-StatusBar_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-StatusBar.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-StatusBar.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-VolumePanel_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-VolumePanel.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-VolumePanel.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-SystemDialog_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-SystemDialog.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-SystemDialog.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("SystemUI-ScreenLock_pad") {
-  source = "//vendor/opc/common/hap/SystemUI-ScreenLock.hap"
+  source = "//vendor/phonas/common/hap/SystemUI-ScreenLock.hap"
   module_install_dir = "app/com.ohos.systemui"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("Setting_pad") {
-  source = "//vendor/opc/common/hap/Settings.hap"
+  source = "//vendor/phonas/common/hap/Settings.hap"
   module_install_dir = "app/com.ohos.settings"
   part_name = "prebuilt_hap"
 }
 
 ohos_prebuilt_etc("Music_pad") {
-  source = "//vendor/opc/common/hap/pc_music_entry-default-signed.hap"
+  source = "//vendor/phonas/common/hap/pc_music_entry-default-signed.hap"
   module_install_dir = "app/com.ohos.distributedmusicplayer"
   part_name = "prebuilt_hap"
 }

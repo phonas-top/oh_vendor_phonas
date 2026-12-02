@@ -16,13 +16,13 @@
     },
     "build": {
       "sub_component": [
-        "//vendor/opc/x86_general/preinstall-config:preinstall-config",
-        "//vendor/opc/x86_general/resourceschedule:resourceschedule",
-        "//vendor/opc/x86_general/etc:product_etc_conf",
-        "//vendor/opc/x86_general/hals/audio:hdf_audio_config",
-        "//vendor/opc/x86_general/hdf_config/uhdf:hdf_config",
-        "//vendor/opc/x86_general/custom_conf:custom_config",
-        "//vendor/opc/x86_general/image_conf:custom_image_conf"
+        "//vendor/phonas/x86_general/preinstall-config:preinstall-config",
+        "//vendor/phonas/x86_general/resourceschedule:resourceschedule",
+        "//vendor/phonas/x86_general/etc:product_etc_conf",
+        "//vendor/phonas/x86_general/hals/audio:hdf_audio_config",
+        "//vendor/phonas/x86_general/hdf_config/uhdf:hdf_config",
+        "//vendor/phonas/x86_general/custom_conf:custom_config",
+        "//vendor/phonas/x86_general/image_conf:custom_image_conf"
       ]
     }
   }
